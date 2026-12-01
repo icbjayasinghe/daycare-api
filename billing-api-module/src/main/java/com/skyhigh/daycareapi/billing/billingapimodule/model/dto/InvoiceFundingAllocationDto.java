@@ -14,9 +14,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import com.skyhigh.daycareapi.billing.billingapimodule.model.constants.FundingAllocationStatus;
 import com.skyhigh.daycareapi.billing.billingapimodule.model.constants.FundingAllocationType;
 
-
-
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * InvoiceFundingAllocationDto

@@ -9,13 +9,14 @@ import java.util.List;
 import lombok.Builder;
 import org.openapitools.jackson.nullable.JsonNullable;
 
-import javax.annotation.Nullable;
+
 import javax.validation.Valid;
 import javax.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
+import org.springframework.lang.Nullable;
 
 
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * ParentDto

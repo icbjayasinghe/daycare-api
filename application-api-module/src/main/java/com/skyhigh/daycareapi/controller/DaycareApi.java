@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.request.NativeWebRequest;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 import javax.validation.Valid;
 import java.util.*;
 

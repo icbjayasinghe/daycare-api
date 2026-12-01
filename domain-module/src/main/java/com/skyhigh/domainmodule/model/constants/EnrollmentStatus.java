@@ -3,7 +3,7 @@ package com.skyhigh.domainmodule.model.constants;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 
-import javax.annotation.Generated;
+import javax.annotation.processing.Generated;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 
