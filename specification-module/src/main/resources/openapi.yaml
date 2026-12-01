@@ -1145,7 +1145,145 @@ paths:
         '500':
           description: Internal server error
 
+  /child-payment-enrollments:
+    post:
+      tags:
+        - ChildPaymentEnrollment
+      summary: Create child payment enrollment
+      operationId: createChildPaymentEnrollment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChildPaymentEnrollmentsDto'
+      responses:
+        '201':
+          description: Child payment enrollment created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChildPaymentEnrollmentsDto'
+        '400':
+          description: Invalid enrollment data
+        '404':
+          description: Child, daycare or fee plan not found
+        '409':
+          description: Child already has an active enrollment for this daycare
 
+    get:
+      tags:
+        - ChildPaymentEnrollment
+      summary: Get all child payment enrollments
+      operationId: getAllChildPaymentEnrollments
+      parameters:
+        - name: childId
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: daycareId
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: feePlanId
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: status
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/EnrollmentStatus'
+      responses:
+        '200':
+          description: Child payment enrollments retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ChildPaymentEnrollmentsDto'
+
+  /child-payment-enrollments/{id}:
+    get:
+      tags:
+        - ChildPaymentEnrollment
+      summary: Get child payment enrollment by ID
+      operationId: getChildPaymentEnrollmentById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Child payment enrollment retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChildPaymentEnrollmentsDto'
+        '404':
+          description: Child payment enrollment not found
+
+    put:
+      tags:
+        - ChildPaymentEnrollment
+      summary: Update child payment enrollment
+      operationId: updateChildPaymentEnrollment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChildPaymentEnrollmentsDto'
+      responses:
+        '200':
+          description: Child payment enrollment updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChildPaymentEnrollmentsDto'
+        '400':
+          description: Invalid enrollment data
+        '404':
+          description: Child payment enrollment not found
+        '409':
+          description: Enrollment conflicts with an existing active enrollment
+
+    delete:
+      tags:
+        - ChildPaymentEnrollment
+      summary: Delete child payment enrollment
+      operationId: deleteChildPaymentEnrollment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: Child payment enrollment deleted successfully
+        '404':
+          description: Child payment enrollment not found
+        '409':
+          description: Enrollment has existing invoices or payment records
 
   /fee-plans:
     post:
@@ -1790,7 +1928,6 @@ components:
           $ref: '#/components/schemas/EnrollmentStatus'
         notes:
           type: string
-          nullable: true
         createdAt:
           type: string
           format: date

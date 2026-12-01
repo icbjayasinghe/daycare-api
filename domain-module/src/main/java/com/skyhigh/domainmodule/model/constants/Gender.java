@@ -3,7 +3,8 @@ package com.skyhigh.domainmodule.model.constants;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
-import javax.annotation.Generated;
+import javax.annotation.processing.Generated;
+
 
 @Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-10-11T16:42:00.584641-03:00[America/Halifax]")
 public enum Gender {

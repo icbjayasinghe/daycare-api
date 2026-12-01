@@ -1,26 +1,30 @@
-package com.skyhigh.daycareapi.billing.billingapimodule.model.dto;
+package com.skyhigh.domainmodule.model.dto;
 
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDate;
 import java.util.Arrays;
 
-import com.skyhigh.daycareapi.billing.billingapimodule.model.constants.EnrollmentStatuss;
+
+import com.skyhigh.domainmodule.model.constants.EnrollmentStatus;
+import lombok.experimental.SuperBuilder;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import javax.annotation.processing.Generated;
 import javax.validation.Valid;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
-import javax.annotation.Generated;
+
 
 /**
  * ChildPaymentEnrollmentsDto
  */
 
 @Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-11-09T07:39:38.187072-04:00[America/Halifax]")
+@SuperBuilder
 public class ChildPaymentEnrollmentsDto {
 
   @JsonProperty("id")
@@ -44,10 +48,10 @@ public class ChildPaymentEnrollmentsDto {
   private LocalDate withdrawalDate;
 
   @JsonProperty("status")
-  private EnrollmentStatuss status;
+  private EnrollmentStatus status;
 
   @JsonProperty("notes")
-  private JsonNullable<String> notes = JsonNullable.undefined();
+  private String notes;
 
   @JsonProperty("createdAt")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
@@ -57,6 +61,22 @@ public class ChildPaymentEnrollmentsDto {
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   private LocalDate updatedAt;
 
+  public ChildPaymentEnrollmentsDto(Long id, Long childId, Long daycareId, Long feePlanId, LocalDate enrollmentDate, LocalDate withdrawalDate, EnrollmentStatus status, String notes, LocalDate createdAt, LocalDate updatedAt) {
+    this.id = id;
+    this.childId = childId;
+    this.daycareId = daycareId;
+    this.feePlanId = feePlanId;
+    this.enrollmentDate = enrollmentDate;
+    this.withdrawalDate = withdrawalDate;
+    this.status = status;
+    this.notes = notes;
+    this.createdAt = createdAt;
+    this.updatedAt = updatedAt;
+  }
+
+  public ChildPaymentEnrollmentsDto() {
+  }
+
   public ChildPaymentEnrollmentsDto id(Long id) {
     this.id = id;
     return this;
@@ -65,8 +85,8 @@ public class ChildPaymentEnrollmentsDto {
   /**
    * Get id
    * @return id
-  */
-  
+   */
+
   @Schema(name = "id", accessMode = Schema.AccessMode.READ_ONLY, example = "101", required = false)
   public Long getId() {
     return id;
@@ -84,8 +104,8 @@ public class ChildPaymentEnrollmentsDto {
   /**
    * Get childId
    * @return childId
-  */
-  
+   */
+
   @Schema(name = "childId", example = "25", required = false)
   public Long getChildId() {
     return childId;
@@ -103,8 +123,8 @@ public class ChildPaymentEnrollmentsDto {
   /**
    * Get daycareId
    * @return daycareId
-  */
-  
+   */
+
   @Schema(name = "daycareId", example = "10", required = false)
   public Long getDaycareId() {
     return daycareId;
@@ -122,8 +142,8 @@ public class ChildPaymentEnrollmentsDto {
   /**
    * Get feePlanId
    * @return feePlanId
-  */
-  
+   */
+
   @Schema(name = "feePlanId", example = "1", required = false)
   public Long getFeePlanId() {
     return feePlanId;
@@ -141,8 +161,8 @@ public class ChildPaymentEnrollmentsDto {
   /**
    * Get enrollmentDate
    * @return enrollmentDate
-  */
-  @Valid 
+   */
+  @Valid
   @Schema(name = "enrollmentDate", required = false)
   public LocalDate getEnrollmentDate() {
     return enrollmentDate;
@@ -160,8 +180,8 @@ public class ChildPaymentEnrollmentsDto {
   /**
    * Get withdrawalDate
    * @return withdrawalDate
-  */
-  @Valid 
+   */
+  @Valid
   @Schema(name = "withdrawalDate", required = false)
   public LocalDate getWithdrawalDate() {
     return withdrawalDate;
@@ -171,7 +191,7 @@ public class ChildPaymentEnrollmentsDto {
     this.withdrawalDate = withdrawalDate;
   }
 
-  public ChildPaymentEnrollmentsDto status(EnrollmentStatuss status) {
+  public ChildPaymentEnrollmentsDto status(EnrollmentStatus status) {
     this.status = status;
     return this;
   }
@@ -179,33 +199,33 @@ public class ChildPaymentEnrollmentsDto {
   /**
    * Get status
    * @return status
-  */
-  @Valid 
+   */
+  @Valid
   @Schema(name = "status", required = false)
-  public EnrollmentStatuss getStatus() {
+  public EnrollmentStatus getStatus() {
     return status;
   }
 
-  public void setStatus(EnrollmentStatuss status) {
+  public void setStatus(EnrollmentStatus status) {
     this.status = status;
   }
 
   public ChildPaymentEnrollmentsDto notes(String notes) {
-    this.notes = JsonNullable.of(notes);
+    this.notes = notes;
     return this;
   }
 
   /**
    * Get notes
    * @return notes
-  */
-  
+   */
+
   @Schema(name = "notes", required = false)
-  public JsonNullable<String> getNotes() {
+  public String getNotes() {
     return notes;
   }
 
-  public void setNotes(JsonNullable<String> notes) {
+  public void setNotes(String notes) {
     this.notes = notes;
   }
 
@@ -217,8 +237,8 @@ public class ChildPaymentEnrollmentsDto {
   /**
    * Get createdAt
    * @return createdAt
-  */
-  @Valid 
+   */
+  @Valid
   @Schema(name = "createdAt", accessMode = Schema.AccessMode.READ_ONLY, required = false)
   public LocalDate getCreatedAt() {
     return createdAt;
@@ -236,8 +256,8 @@ public class ChildPaymentEnrollmentsDto {
   /**
    * Get updatedAt
    * @return updatedAt
-  */
-  @Valid 
+   */
+  @Valid
   @Schema(name = "updatedAt", accessMode = Schema.AccessMode.READ_ONLY, required = false)
   public LocalDate getUpdatedAt() {
     return updatedAt;
@@ -257,31 +277,20 @@ public class ChildPaymentEnrollmentsDto {
     }
     ChildPaymentEnrollmentsDto childPaymentEnrollmentsDto = (ChildPaymentEnrollmentsDto) o;
     return Objects.equals(this.id, childPaymentEnrollmentsDto.id) &&
-        Objects.equals(this.childId, childPaymentEnrollmentsDto.childId) &&
-        Objects.equals(this.daycareId, childPaymentEnrollmentsDto.daycareId) &&
-        Objects.equals(this.feePlanId, childPaymentEnrollmentsDto.feePlanId) &&
-        Objects.equals(this.enrollmentDate, childPaymentEnrollmentsDto.enrollmentDate) &&
-        Objects.equals(this.withdrawalDate, childPaymentEnrollmentsDto.withdrawalDate) &&
-        Objects.equals(this.status, childPaymentEnrollmentsDto.status) &&
-        equalsNullable(this.notes, childPaymentEnrollmentsDto.notes) &&
-        Objects.equals(this.createdAt, childPaymentEnrollmentsDto.createdAt) &&
-        Objects.equals(this.updatedAt, childPaymentEnrollmentsDto.updatedAt);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+            Objects.equals(this.childId, childPaymentEnrollmentsDto.childId) &&
+            Objects.equals(this.daycareId, childPaymentEnrollmentsDto.daycareId) &&
+            Objects.equals(this.feePlanId, childPaymentEnrollmentsDto.feePlanId) &&
+            Objects.equals(this.enrollmentDate, childPaymentEnrollmentsDto.enrollmentDate) &&
+            Objects.equals(this.withdrawalDate, childPaymentEnrollmentsDto.withdrawalDate) &&
+            Objects.equals(this.status, childPaymentEnrollmentsDto.status) &&
+            Objects.equals(this.notes, childPaymentEnrollmentsDto.notes) &&
+            Objects.equals(this.createdAt, childPaymentEnrollmentsDto.createdAt) &&
+            Objects.equals(this.updatedAt, childPaymentEnrollmentsDto.updatedAt);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, childId, daycareId, feePlanId, enrollmentDate, withdrawalDate, status, hashCodeNullable(notes), createdAt, updatedAt);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(id, childId, daycareId, feePlanId, enrollmentDate, withdrawalDate, status, notes, createdAt, updatedAt);
   }
 
   @Override

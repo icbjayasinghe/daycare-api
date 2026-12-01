@@ -8,7 +8,7 @@ import lombok.Builder;
 import lombok.experimental.SuperBuilder;
 
 
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * DaycareConfigDto

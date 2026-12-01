@@ -3,9 +3,10 @@ package com.skyhigh.daycareapi.billing.billingapimodule.model.constants;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 
-import javax.annotation.Generated;
+
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import jakarta.annotation.Generated;
 
 /**
  * Funding type

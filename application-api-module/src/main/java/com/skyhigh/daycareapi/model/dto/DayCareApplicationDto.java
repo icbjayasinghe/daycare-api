@@ -12,7 +12,7 @@ import javax.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
-import javax.annotation.Generated;
+import jakarta.annotation.Generated;
 
 /**
  * Application submitted by a parent for a child to attend a daycare.
