@@ -1866,10 +1866,14 @@ components:
         description:
           type: string
           example: Full-day childcare from Monday to Friday
-        monthlyFee:
+        amount:
           type: number
           format: double
           example: 900.00
+        hoursPerDay:
+          type: number
+          format: double
+          example: 8
         effectiveFrom:
           type: string
           format: date
@@ -1894,6 +1898,15 @@ components:
           x-stoplight:
             id: mq68bbd8e6itx
           readOnly: true
+        feePlanType:
+          $ref: '#/components/schemas/FeePlanType'
+      required:
+        - daycareId
+        - name
+        - amount
+        - hoursPerDay
+        - feePlanType
+
     ChildPaymentEnrollmentsDto:
       type: object
       properties:
@@ -2372,6 +2385,12 @@ components:
         - COMPLETED
         - FAILED
         - REVERSED
+
+    FeePlanType:
+      type: string
+      enum:
+        - HOURLY
+        - MONTHLY
 
   requestBodies:
     ParentArray:

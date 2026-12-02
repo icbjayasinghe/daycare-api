@@ -1,12 +1,12 @@
 package com.skyhigh.daycareapi.billing.billingapimodule.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.skyhigh.daycareapi.billing.billingapimodule.model.constants.FeePlanType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import lombok.experimental.SuperBuilder;
-import org.openapitools.jackson.nullable.JsonNullable;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
@@ -28,8 +28,11 @@ public class FeePlan {
     @JsonProperty("description")
     private String description;
 
-    @JsonProperty("monthlyFee")
-    private Double monthlyFee;
+    @JsonProperty("amount")
+    private Double amount;
+
+    @JsonProperty("hoursPerDay")
+    private Double hoursPerDay;
 
     @JsonProperty("effectiveFrom")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
@@ -49,21 +52,25 @@ public class FeePlan {
     @JsonProperty("updatedAt")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     private OffsetDateTime updatedAt;
+    
+    private FeePlanType feePlanType;
 
     public FeePlan() {
     }
 
-    public FeePlan(Long id, Long daycareId, String name, String description, Double monthlyFee, LocalDate effectiveFrom, LocalDate effectiveTo, Boolean active, OffsetDateTime createdAt, OffsetDateTime updatedAt) {
+    public FeePlan(Long id, Long daycareId, String name, String description, Double amount, Double hoursPerDay, LocalDate effectiveFrom, LocalDate effectiveTo, Boolean active, OffsetDateTime createdAt, OffsetDateTime updatedAt, FeePlanType feePlanType) {
         this.id = id;
         this.daycareId = daycareId;
         this.name = name;
         this.description = description;
-        this.monthlyFee = monthlyFee;
+        this.amount = amount;
+        this.hoursPerDay = hoursPerDay;
         this.effectiveFrom = effectiveFrom;
         this.effectiveTo = effectiveTo;
         this.active = active;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
+        this.feePlanType = feePlanType;
     }
 
     public Long getId() {
@@ -98,12 +105,12 @@ public class FeePlan {
         this.description = description;
     }
 
-    public Double getMonthlyFee() {
-        return monthlyFee;
+    public Double getAmount() {
+        return amount;
     }
 
-    public void setMonthlyFee(Double monthlyFee) {
-        this.monthlyFee = monthlyFee;
+    public void setAmount(Double monthlyFee) {
+        this.amount = monthlyFee;
     }
 
     public LocalDate getEffectiveFrom() {
@@ -144,5 +151,21 @@ public class FeePlan {
 
     public void setUpdatedAt(OffsetDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public Double getHoursPerDay() {
+        return hoursPerDay;
+    }
+
+    public void setHoursPerDay(Double hoursPerDay) {
+        this.hoursPerDay = hoursPerDay;
+    }
+
+    public FeePlanType getFeePlanType() {
+        return feePlanType;
+    }
+
+    public void setFeePlanType(FeePlanType feePlanType) {
+        this.feePlanType = feePlanType;
     }
 }
