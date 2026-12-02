@@ -6,15 +6,18 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
+
+import com.skyhigh.daycareapi.billing.billingapimodule.model.constants.FeePlanType;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.springframework.format.annotation.DateTimeFormat;
-
-import javax.validation.Valid;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import jakarta.annotation.Generated;
+import org.springframework.lang.Nullable;
 
 /**
  * FeePlanDto
@@ -23,39 +26,48 @@ import jakarta.annotation.Generated;
 @Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-11-01T07:22:24.607646-04:00[America/Halifax]")
 public class FeePlanDto {
 
-  @JsonProperty("id")
-  private Long id;
+  private @Nullable Long id;
 
-  @JsonProperty("daycareId")
   private Long daycareId;
 
-  @JsonProperty("name")
   private String name;
 
-  @JsonProperty("description")
-  private String description;
+  private @Nullable String description;
 
-  @JsonProperty("monthlyFee")
-  private Double monthlyFee;
+  private Double amount;
 
-  @JsonProperty("effectiveFrom")
+  private Double hoursPerDay;
+
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  private LocalDate effectiveFrom;
+  private @Nullable LocalDate effectiveFrom;
 
-  @JsonProperty("effectiveTo")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  private LocalDate effectiveTo;
+  private @Nullable LocalDate effectiveTo;
 
-  @JsonProperty("active")
   private Boolean active = true;
 
-  @JsonProperty("createdAt")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  private OffsetDateTime createdAt;
+  private @Nullable OffsetDateTime createdAt;
 
-  @JsonProperty("updatedAt")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  private LocalDate updatedAt;
+  private @Nullable LocalDate updatedAt;
+
+  private FeePlanType feePlanType;
+
+  public FeePlanDto() {
+    super();
+  }
+
+  /**
+   * Constructor with only required parameters
+   */
+  public FeePlanDto(Long daycareId, String name, Double amount, Double hoursPerDay, FeePlanType feePlanType) {
+    this.daycareId = daycareId;
+    this.name = name;
+    this.amount = amount;
+    this.hoursPerDay = hoursPerDay;
+    this.feePlanType = feePlanType;
+  }
 
   public FeePlanDto id(Long id) {
     this.id = id;
@@ -67,7 +79,8 @@ public class FeePlanDto {
    * @return id
    */
 
-  @Schema(name = "id", accessMode = Schema.AccessMode.READ_ONLY, example = "1", required = false)
+  @Schema(name = "id", accessMode = Schema.AccessMode.READ_ONLY, example = "1", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("id")
   public Long getId() {
     return id;
   }
@@ -85,8 +98,9 @@ public class FeePlanDto {
    * Get daycareId
    * @return daycareId
    */
-
-  @Schema(name = "daycareId", example = "10", required = false)
+  @NotNull
+  @Schema(name = "daycareId", example = "10", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("daycareId")
   public Long getDaycareId() {
     return daycareId;
   }
@@ -104,8 +118,9 @@ public class FeePlanDto {
    * Get name
    * @return name
    */
-
-  @Schema(name = "name", example = "Full-time care", required = false)
+  @NotNull
+  @Schema(name = "name", example = "Full-time care", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("name")
   public String getName() {
     return name;
   }
@@ -124,7 +139,8 @@ public class FeePlanDto {
    * @return description
    */
 
-  @Schema(name = "description", example = "Full-day childcare from Monday to Friday", required = false)
+  @Schema(name = "description", example = "Full-day childcare from Monday to Friday", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("description")
   public String getDescription() {
     return description;
   }
@@ -133,23 +149,44 @@ public class FeePlanDto {
     this.description = description;
   }
 
-  public FeePlanDto monthlyFee(Double monthlyFee) {
-    this.monthlyFee = monthlyFee;
+  public FeePlanDto amount(Double amount) {
+    this.amount = amount;
     return this;
   }
 
   /**
-   * Get monthlyFee
-   * @return monthlyFee
+   * Get amount
+   * @return amount
    */
-
-  @Schema(name = "monthlyFee", example = "900.0", required = false)
-  public Double getMonthlyFee() {
-    return monthlyFee;
+  @NotNull
+  @Schema(name = "amount", example = "900.0", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("amount")
+  public Double getAmount() {
+    return amount;
   }
 
-  public void setMonthlyFee(Double monthlyFee) {
-    this.monthlyFee = monthlyFee;
+  public void setAmount(Double amount) {
+    this.amount = amount;
+  }
+
+  public FeePlanDto hoursPerDay(Double hoursPerDay) {
+    this.hoursPerDay = hoursPerDay;
+    return this;
+  }
+
+  /**
+   * Get hoursPerDay
+   * @return hoursPerDay
+   */
+  @NotNull
+  @Schema(name = "hoursPerDay", example = "8", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("hoursPerDay")
+  public Double getHoursPerDay() {
+    return hoursPerDay;
+  }
+
+  public void setHoursPerDay(Double hoursPerDay) {
+    this.hoursPerDay = hoursPerDay;
   }
 
   public FeePlanDto effectiveFrom(LocalDate effectiveFrom) {
@@ -161,8 +198,9 @@ public class FeePlanDto {
    * Get effectiveFrom
    * @return effectiveFrom
    */
-  @Valid
-  @Schema(name = "effectiveFrom", required = false)
+  @jakarta.validation.Valid
+  @Schema(name = "effectiveFrom", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("effectiveFrom")
   public LocalDate getEffectiveFrom() {
     return effectiveFrom;
   }
@@ -180,8 +218,9 @@ public class FeePlanDto {
    * Get effectiveTo
    * @return effectiveTo
    */
-  @Valid
-  @Schema(name = "effectiveTo", required = false)
+  @jakarta.validation.Valid
+  @Schema(name = "effectiveTo", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("effectiveTo")
   public LocalDate getEffectiveTo() {
     return effectiveTo;
   }
@@ -200,7 +239,8 @@ public class FeePlanDto {
    * @return active
    */
 
-  @Schema(name = "active", example = "true", required = false)
+  @Schema(name = "active", example = "true", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("active")
   public Boolean getActive() {
     return active;
   }
@@ -218,8 +258,9 @@ public class FeePlanDto {
    * Get createdAt
    * @return createdAt
    */
-  @Valid
-  @Schema(name = "createdAt", accessMode = Schema.AccessMode.READ_ONLY, required = false)
+  @jakarta.validation.Valid
+  @Schema(name = "createdAt", accessMode = Schema.AccessMode.READ_ONLY, requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("createdAt")
   public OffsetDateTime getCreatedAt() {
     return createdAt;
   }
@@ -237,14 +278,35 @@ public class FeePlanDto {
    * Get updatedAt
    * @return updatedAt
    */
-  @Valid
-  @Schema(name = "updatedAt", accessMode = Schema.AccessMode.READ_ONLY, required = false)
+  @jakarta.validation.Valid
+  @Schema(name = "updatedAt", accessMode = Schema.AccessMode.READ_ONLY, requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("updatedAt")
   public LocalDate getUpdatedAt() {
     return updatedAt;
   }
 
   public void setUpdatedAt(LocalDate updatedAt) {
     this.updatedAt = updatedAt;
+  }
+
+  public FeePlanDto feePlanType(FeePlanType feePlanType) {
+    this.feePlanType = feePlanType;
+    return this;
+  }
+
+  /**
+   * Get feePlanType
+   * @return feePlanType
+   */
+  @NotNull @Valid
+  @Schema(name = "feePlanType", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("feePlanType")
+  public FeePlanType getFeePlanType() {
+    return feePlanType;
+  }
+
+  public void setFeePlanType(FeePlanType feePlanType) {
+    this.feePlanType = feePlanType;
   }
 
   @Override
@@ -260,17 +322,19 @@ public class FeePlanDto {
             Objects.equals(this.daycareId, feePlanDto.daycareId) &&
             Objects.equals(this.name, feePlanDto.name) &&
             Objects.equals(this.description, feePlanDto.description) &&
-            Objects.equals(this.monthlyFee, feePlanDto.monthlyFee) &&
+            Objects.equals(this.amount, feePlanDto.amount) &&
+            Objects.equals(this.hoursPerDay, feePlanDto.hoursPerDay) &&
             Objects.equals(this.effectiveFrom, feePlanDto.effectiveFrom) &&
             Objects.equals(this.effectiveTo, feePlanDto.effectiveTo) &&
             Objects.equals(this.active, feePlanDto.active) &&
             Objects.equals(this.createdAt, feePlanDto.createdAt) &&
-            Objects.equals(this.updatedAt, feePlanDto.updatedAt);
+            Objects.equals(this.updatedAt, feePlanDto.updatedAt) &&
+            Objects.equals(this.feePlanType, feePlanDto.feePlanType);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, daycareId, name, description, monthlyFee, effectiveFrom, effectiveTo, active, createdAt, updatedAt);
+    return Objects.hash(id, daycareId, name, description, amount, hoursPerDay, effectiveFrom, effectiveTo, active, createdAt, updatedAt, feePlanType);
   }
 
   @Override
@@ -281,12 +345,14 @@ public class FeePlanDto {
     sb.append("    daycareId: ").append(toIndentedString(daycareId)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
-    sb.append("    monthlyFee: ").append(toIndentedString(monthlyFee)).append("\n");
+    sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+    sb.append("    hoursPerDay: ").append(toIndentedString(hoursPerDay)).append("\n");
     sb.append("    effectiveFrom: ").append(toIndentedString(effectiveFrom)).append("\n");
     sb.append("    effectiveTo: ").append(toIndentedString(effectiveTo)).append("\n");
     sb.append("    active: ").append(toIndentedString(active)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+    sb.append("    feePlanType: ").append(toIndentedString(feePlanType)).append("\n");
     sb.append("}");
     return sb.toString();
   }

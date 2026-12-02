@@ -13,11 +13,13 @@ public class FeePlanConvertor implements Converter<FeePlan, FeePlanDto>{
         feePlanDto.setId(source.getId());
         feePlanDto.setName(source.getName());
         feePlanDto.setDescription(source.getDescription());
-        feePlanDto.setMonthlyFee(source.getMonthlyFee());
+        feePlanDto.setAmount(source.getAmount());
+        feePlanDto.setHoursPerDay(source.getHoursPerDay());
         feePlanDto.setActive(source.getActive());
         feePlanDto.setCreatedAt(source.getCreatedAt());
         feePlanDto.setEffectiveFrom(source.getEffectiveFrom());
         feePlanDto.setEffectiveTo(source.getEffectiveTo());
+        feePlanDto.setFeePlanType(source.getFeePlanType());
         return feePlanDto;
     }
 
@@ -27,11 +29,13 @@ public class FeePlanConvertor implements Converter<FeePlan, FeePlanDto>{
         feePlan.setDaycareId(dto.getDaycareId());
         feePlan.setName(dto.getName());
         feePlan.setDescription(dto.getDescription());
-        feePlan.setMonthlyFee(dto.getMonthlyFee());
+        feePlan.setAmount(dto.getAmount());
+        feePlan.setHoursPerDay(dto.getHoursPerDay());
         feePlan.setActive(dto.getActive());
         feePlan.setCreatedAt(dto.getCreatedAt());
         feePlan.setEffectiveFrom(dto.getEffectiveFrom());
         feePlan.setEffectiveTo(dto.getEffectiveTo());
+        feePlan.setFeePlanType(dto.getFeePlanType());
         return feePlan;
     }
 
