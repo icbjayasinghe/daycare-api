@@ -36,6 +36,7 @@ public class EnrollmentConvertor implements Converter<DayCareEnrollment, DayCare
                 .child(childDto)
                 .enrollmentDate(enrollment.getEnrollmentDate())
                 .schedule(enrollment.getSchedule())
+                .paymentEnabled(enrollment.getPaymentEnabled())
 //                .endDate(enrollment.getEndDate())
                 .build();
     }
@@ -50,6 +51,7 @@ public class EnrollmentConvertor implements Converter<DayCareEnrollment, DayCare
                 .status(daycareEnrollmentDto.getStatus())
                 .enrollmentDate(daycareEnrollmentDto.getEnrollmentDate())
                 .schedule(daycareEnrollmentDto.getSchedule())
+                .paymentEnabled(daycareEnrollmentDto.getPaymentEnabled())
 //                .endDate(daycareEnrollmentDto.getEndDate())
                 .build();
     }
