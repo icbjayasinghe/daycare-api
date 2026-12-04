@@ -1743,35 +1743,33 @@ components:
           type: integer
           format: int64
           example: 1
-
         child:
           $ref: '#/components/schemas/ChildDto'
-
         daycare:
           $ref: '#/components/schemas/DayCareDto'
-
         status:
           $ref: '#/components/schemas/EnrollmentStatus'
           default: ACTIVE
           example: ACTIVE
-
         enrollmentDate:
           type: string
           format: date
           example: '2026-10-21'
           description: Date the child enrolled in the daycare
-
         endDate:
           type: string
           format: date
           nullable: true
           example: '2027-10-21'
           description: Date the enrollment ended
-
         schedule:
           type: string
           example: 'Monday-Friday, 8:00 AM - 5:00 PM'
           description: Child's daycare attendance schedule
+        paymentEnabled:
+          type: boolean
+          example: false
+          description: Indicates if the child is enrolled in a payment plan
 
       required:
         - childId

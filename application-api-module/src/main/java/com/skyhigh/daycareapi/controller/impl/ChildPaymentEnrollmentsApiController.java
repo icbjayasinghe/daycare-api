@@ -3,6 +3,7 @@ package com.skyhigh.daycareapi.controller.impl;
 import com.skyhigh.daycareapi.controller.ChildPaymentEnrollmentsApi;
 
 import com.skyhigh.daycareapi.service.PaymentEnrollmentService;
+import com.skyhigh.domainmodule.model.constants.EnrollmentStatus;
 import com.skyhigh.domainmodule.model.dto.ChildPaymentEnrollmentsDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -10,6 +11,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.context.request.NativeWebRequest;
 
+import java.util.List;
 import java.util.Optional;
 import jakarta.annotation.Generated;
 
@@ -37,5 +39,11 @@ public class ChildPaymentEnrollmentsApiController implements ChildPaymentEnrollm
     public ResponseEntity<ChildPaymentEnrollmentsDto> createChildPaymentEnrollment(ChildPaymentEnrollmentsDto childPaymentEnrollmentsDto) {
         ChildPaymentEnrollmentsDto childPaymentEnrollmentsDtoRes = paymentEnrollmentService.createChildPaymentEnrollment(childPaymentEnrollmentsDto);
         return ResponseEntity.ok(childPaymentEnrollmentsDtoRes);
+    }
+
+    @Override
+    public ResponseEntity<List<ChildPaymentEnrollmentsDto>> getAllChildPaymentEnrollments(Long childId, Long daycareId, Long feePlanId, EnrollmentStatus status) {
+        List<ChildPaymentEnrollmentsDto> paymentEnrollmentsDtoList = paymentEnrollmentService.getPaymentEnrolments(childId, daycareId, feePlanId, status);
+        return ResponseEntity.ok(paymentEnrollmentsDtoList);
     }
 }

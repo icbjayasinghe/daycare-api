@@ -6,16 +6,18 @@ import java.time.LocalDate;
 import java.util.Arrays;
 
 import com.skyhigh.domainmodule.model.constants.EnrollmentStatus;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import javax.validation.Valid;
 import javax.validation.constraints.*;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 
 import jakarta.annotation.Generated;
+import org.springframework.lang.Nullable;
 
 /**
  * DayCareEnrollmentDto
@@ -25,28 +27,34 @@ import jakarta.annotation.Generated;
 @Builder
 public class DayCareEnrollmentDto {
 
-  @JsonProperty("id")
-  private Long id;
+  private @Nullable Long id;
 
-  @JsonProperty("child")
-  private ChildDto child;
+  private @Nullable ChildDto child;
 
-  @JsonProperty("daycare")
-  private DayCareDto daycare;
+  private @Nullable DayCareDto daycare;
 
-  @JsonProperty("status")
   private EnrollmentStatus status;
 
-  @JsonProperty("enrollmentDate")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  private LocalDate enrollmentDate;
+  private @Nullable LocalDate enrollmentDate;
 
-  @JsonProperty("endDate")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  private JsonNullable<LocalDate> endDate = JsonNullable.undefined();
+  private JsonNullable<LocalDate> endDate = JsonNullable.<LocalDate>undefined();
 
-  @JsonProperty("schedule")
-  private String schedule;
+  private @Nullable String schedule;
+
+  private @Nullable Boolean paymentEnabled;
+
+  public DayCareEnrollmentDto() {
+    super();
+  }
+
+  /**
+   * Constructor with only required parameters
+   */
+  public DayCareEnrollmentDto(EnrollmentStatus status) {
+    this.status = status;
+  }
 
   public DayCareEnrollmentDto id(Long id) {
     this.id = id;
@@ -56,9 +64,10 @@ public class DayCareEnrollmentDto {
   /**
    * Get id
    * @return id
-  */
-  
-  @Schema(name = "id", example = "1", required = false)
+   */
+
+  @Schema(name = "id", example = "1", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("id")
   public Long getId() {
     return id;
   }
@@ -75,9 +84,10 @@ public class DayCareEnrollmentDto {
   /**
    * Get child
    * @return child
-  */
-  @Valid 
-  @Schema(name = "child", required = false)
+   */
+  @jakarta.validation.Valid
+  @Schema(name = "child", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("child")
   public ChildDto getChild() {
     return child;
   }
@@ -94,9 +104,10 @@ public class DayCareEnrollmentDto {
   /**
    * Get daycare
    * @return daycare
-  */
-  @Valid 
-  @Schema(name = "daycare", required = false)
+   */
+  @jakarta.validation.Valid
+  @Schema(name = "daycare", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("daycare")
   public DayCareDto getDaycare() {
     return daycare;
   }
@@ -113,9 +124,11 @@ public class DayCareEnrollmentDto {
   /**
    * Get status
    * @return status
-  */
-  @NotNull @Valid 
-  @Schema(name = "status", required = true)
+   */
+  @NotNull
+  @jakarta.validation.Valid
+  @Schema(name = "status", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("status")
   public EnrollmentStatus getStatus() {
     return status;
   }
@@ -132,9 +145,10 @@ public class DayCareEnrollmentDto {
   /**
    * Date the child enrolled in the daycare
    * @return enrollmentDate
-  */
-  @Valid 
-  @Schema(name = "enrollmentDate", example = "Tue Oct 20 21:00:00 ADT 2026", description = "Date the child enrolled in the daycare", required = false)
+   */
+  @jakarta.validation.Valid
+  @Schema(name = "enrollmentDate", example = "2026-10-21", description = "Date the child enrolled in the daycare", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("enrollmentDate")
   public LocalDate getEnrollmentDate() {
     return enrollmentDate;
   }
@@ -151,9 +165,10 @@ public class DayCareEnrollmentDto {
   /**
    * Date the enrollment ended
    * @return endDate
-  */
-  @Valid 
-  @Schema(name = "endDate", example = "Wed Oct 20 21:00:00 ADT 2027", description = "Date the enrollment ended", required = false)
+   */
+  @Valid
+  @Schema(name = "endDate", example = "2027-10-21", description = "Date the enrollment ended", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("endDate")
   public JsonNullable<LocalDate> getEndDate() {
     return endDate;
   }
@@ -170,15 +185,36 @@ public class DayCareEnrollmentDto {
   /**
    * Child's daycare attendance schedule
    * @return schedule
-  */
-  
-  @Schema(name = "schedule", example = "Monday-Friday, 8:00 AM - 5:00 PM", description = "Child's daycare attendance schedule", required = false)
+   */
+
+  @Schema(name = "schedule", example = "Monday-Friday, 8:00 AM - 5:00 PM", description = "Child's daycare attendance schedule", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("schedule")
   public String getSchedule() {
     return schedule;
   }
 
   public void setSchedule(String schedule) {
     this.schedule = schedule;
+  }
+
+  public DayCareEnrollmentDto paymentEnabled(Boolean paymentEnabled) {
+    this.paymentEnabled = paymentEnabled;
+    return this;
+  }
+
+  /**
+   * Indicates if the child is enrolled in a payment plan
+   * @return paymentEnabled
+   */
+
+  @Schema(name = "paymentEnabled", example = "false", description = "Indicates if the child is enrolled in a payment plan", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("paymentEnabled")
+  public Boolean getPaymentEnabled() {
+    return paymentEnabled;
+  }
+
+  public void setPaymentEnabled(Boolean paymentEnabled) {
+    this.paymentEnabled = paymentEnabled;
   }
 
   @Override
@@ -191,12 +227,13 @@ public class DayCareEnrollmentDto {
     }
     DayCareEnrollmentDto dayCareEnrollmentDto = (DayCareEnrollmentDto) o;
     return Objects.equals(this.id, dayCareEnrollmentDto.id) &&
-        Objects.equals(this.child, dayCareEnrollmentDto.child) &&
-        Objects.equals(this.daycare, dayCareEnrollmentDto.daycare) &&
-        Objects.equals(this.status, dayCareEnrollmentDto.status) &&
-        Objects.equals(this.enrollmentDate, dayCareEnrollmentDto.enrollmentDate) &&
-        equalsNullable(this.endDate, dayCareEnrollmentDto.endDate) &&
-        Objects.equals(this.schedule, dayCareEnrollmentDto.schedule);
+            Objects.equals(this.child, dayCareEnrollmentDto.child) &&
+            Objects.equals(this.daycare, dayCareEnrollmentDto.daycare) &&
+            Objects.equals(this.status, dayCareEnrollmentDto.status) &&
+            Objects.equals(this.enrollmentDate, dayCareEnrollmentDto.enrollmentDate) &&
+            equalsNullable(this.endDate, dayCareEnrollmentDto.endDate) &&
+            Objects.equals(this.schedule, dayCareEnrollmentDto.schedule) &&
+            Objects.equals(this.paymentEnabled, dayCareEnrollmentDto.paymentEnabled);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -205,7 +242,7 @@ public class DayCareEnrollmentDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, child, daycare, status, enrollmentDate, hashCodeNullable(endDate), schedule);
+    return Objects.hash(id, child, daycare, status, enrollmentDate, hashCodeNullable(endDate), schedule, paymentEnabled);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -226,6 +263,7 @@ public class DayCareEnrollmentDto {
     sb.append("    enrollmentDate: ").append(toIndentedString(enrollmentDate)).append("\n");
     sb.append("    endDate: ").append(toIndentedString(endDate)).append("\n");
     sb.append("    schedule: ").append(toIndentedString(schedule)).append("\n");
+    sb.append("    paymentEnabled: ").append(toIndentedString(paymentEnabled)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -240,5 +278,17 @@ public class DayCareEnrollmentDto {
     }
     return o.toString().replace("\n", "\n    ");
   }
+
+  public DayCareEnrollmentDto(@Nullable Long id, @Nullable ChildDto child, @Nullable DayCareDto daycare, EnrollmentStatus status, @Nullable LocalDate enrollmentDate, JsonNullable<LocalDate> endDate, @Nullable String schedule, @Nullable Boolean paymentEnabled) {
+    this.id = id;
+    this.child = child;
+    this.daycare = daycare;
+    this.status = status;
+    this.enrollmentDate = enrollmentDate;
+    this.endDate = endDate;
+    this.schedule = schedule;
+    this.paymentEnabled = paymentEnabled;
+  }
+
 }
 

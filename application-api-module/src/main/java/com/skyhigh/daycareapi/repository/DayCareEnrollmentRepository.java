@@ -1,7 +1,9 @@
 package com.skyhigh.daycareapi.repository;
 
 import com.skyhigh.daycareapi.model.DayCareEnrollment;
+import com.skyhigh.domainmodule.model.Child;
 import com.skyhigh.domainmodule.model.constants.EnrollmentStatus;
+import com.skyhigh.domainmodule.model.facility.DayCare;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -44,4 +46,6 @@ public interface DayCareEnrollmentRepository extends JpaRepository<DayCareEnroll
     WHERE e.dayCare.owner.email = :daycareEmail AND e.status = :status
     """)
     Long countDayCareEnrollmentsByDaycareEmail(String daycareEmail, EnrollmentStatus status);
+
+    DayCareEnrollment findByChildAndDayCare(Child child, DayCare dayCare);
 }

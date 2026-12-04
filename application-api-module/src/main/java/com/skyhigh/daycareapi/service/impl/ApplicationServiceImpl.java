@@ -80,13 +80,14 @@ public class ApplicationServiceImpl implements ApplicationService {
                 .orElseThrow(()-> new RuntimeException("Application not found with id: " + newApplicationDto.getId()));
 
 
-        if (newApplicationDto.getStatus() == ApplicationStatus.ACCEPTED) {
+        if (newApplicationDto.getStatus() == ApplicationStatus.ACCEPTED || newApplicationDto.getStatus() == ApplicationStatus.ENROLLED) {
             DayCareEnrollment enrollment = DayCareEnrollment.builder()
                     .child(application.getChild())
                     .dayCare(application.getDayCare())
 //                    .endDate()
 //                    .enrollmentDate(java.time.LocalDate.now())
 //                    .schedule()
+                    .paymentEnabled(false)
                     .status(EnrollmentStatus.ACTIVE)
                     .build();
             enrollmentRepository.save(enrollment);
