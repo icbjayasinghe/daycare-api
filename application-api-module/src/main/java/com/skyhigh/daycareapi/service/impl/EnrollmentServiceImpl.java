@@ -1,7 +1,12 @@
 package com.skyhigh.daycareapi.service.impl;
 
 import com.skyhigh.daycareapi.model.DayCareEnrollment;
+import com.skyhigh.daycareapi.model.dto.ChildDto;
+import com.skyhigh.daycareapi.model.dto.DayCareDto;
+import com.skyhigh.daycareapi.repository.DayCareApplicationRepository;
 import com.skyhigh.domainmodule.model.Child;
+import com.skyhigh.domainmodule.model.DayCareApplication;
+import com.skyhigh.domainmodule.model.constants.ApplicationStatus;
 import com.skyhigh.domainmodule.model.constants.EnrollmentStatus;
 import com.skyhigh.daycareapi.model.dto.DayCareEnrollmentDto;
 import com.skyhigh.daycareapi.repository.DayCareEnrollmentRepository;
@@ -18,6 +23,9 @@ public class EnrollmentServiceImpl implements EnrollmentService {
 
     @Autowired
     private DayCareEnrollmentRepository enrollmentRepository;
+
+    @Autowired
+    private DayCareApplicationRepository applicationRepository;
 
     @Autowired
     EnrollmentConvertor enrollmentConvertor;
@@ -57,6 +65,16 @@ public class EnrollmentServiceImpl implements EnrollmentService {
         if (dayCareEnrollmentDto.getStatus() != null) {
             enrollment.setStatus(dayCareEnrollmentDto.getStatus());
         }
+        DayCareDto daycare =  dayCareEnrollmentDto.getDaycare();
+        ChildDto child = dayCareEnrollmentDto.getChild();
+
+        if (dayCareEnrollmentDto.getStatus() == EnrollmentStatus.COMPLETED) {
+            DayCareApplication application = applicationRepository
+                    .findApplicationByDaycareAndChild(daycare.getId(), child.getId(), ApplicationStatus.ACCEPTED);
+            application.setStatus(ApplicationStatus.ENROLLED);
+            applicationRepository.save(application);
+        }
+
         return enrollmentConvertor.convert(enrollmentRepository.save(enrollment));
     }
 
