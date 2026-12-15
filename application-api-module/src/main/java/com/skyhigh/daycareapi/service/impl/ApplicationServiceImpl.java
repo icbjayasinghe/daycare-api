@@ -78,18 +78,21 @@ public class ApplicationServiceImpl implements ApplicationService {
     public DayCareApplicationDto updateApplication(DayCareApplicationDto newApplicationDto) {
         DayCareApplication application = applicationRepository.findById(newApplicationDto.getId())
                 .orElseThrow(()-> new RuntimeException("Application not found with id: " + newApplicationDto.getId()));
-
-
-        if (newApplicationDto.getStatus() == ApplicationStatus.ACCEPTED || newApplicationDto.getStatus() == ApplicationStatus.ENROLLED) {
+        if (newApplicationDto.getStatus() == ApplicationStatus.ACCEPTED){
             DayCareEnrollment enrollment = DayCareEnrollment.builder()
                     .child(application.getChild())
                     .dayCare(application.getDayCare())
 //                    .endDate()
 //                    .enrollmentDate(java.time.LocalDate.now())
 //                    .schedule()
-                    .paymentEnabled(false)
                     .status(EnrollmentStatus.ACTIVE)
+                    .paymentEnabled(false)
                     .build();
+            enrollmentRepository.save(enrollment);
+        }
+        if (newApplicationDto.getStatus() == ApplicationStatus.ENROLLED) {
+            DayCareEnrollment enrollment = enrollmentRepository.findByChildAndDayCare(application.getChild(), application.getDayCare());
+            enrollment.setStatus(EnrollmentStatus.COMPLETED);
             enrollmentRepository.save(enrollment);
         }
         application.setStatus(newApplicationDto.getStatus());

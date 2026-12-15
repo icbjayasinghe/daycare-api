@@ -40,7 +40,7 @@ import java.util.List;
         List<DayCareApplication>  findAllByDaycareEmailAndStatus(String email, ApplicationStatus status);
 
         @Query("""
-    SELECT new com.skyhigh.daycareapi.model.dto.ApplicationSummaryDto(
+        SELECT new com.skyhigh.daycareapi.model.dto.ApplicationSummaryDto(
         SUM(CASE WHEN a.status = PENDING THEN 1 ELSE 0 END),
         SUM(CASE WHEN a.status = ACCEPTED THEN 1 ELSE 0 END),
         SUM(CASE WHEN a.status = REJECTED THEN 1 ELSE 0 END)
@@ -49,4 +49,9 @@ import java.util.List;
     WHERE a.dayCare.owner.email = :email
     """)
         ApplicationSummaryDto getApplicationCounts(String email);
+
+        @Query("SELECT a FROM DayCareApplication a " +
+                "WHERE a.dayCare.id = :daycareId AND a.child.id = :childId AND a.status = :status " +
+                "ORDER BY a.appliedAt DESC LIMIT 1" )
+        DayCareApplication findApplicationByDaycareAndChild(Long daycareId, Long childId, ApplicationStatus status);
     }
