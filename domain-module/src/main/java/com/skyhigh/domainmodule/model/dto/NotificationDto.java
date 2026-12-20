@@ -7,6 +7,7 @@ import java.util.Arrays;
 
 import com.skyhigh.domainmodule.model.constants.NotificationType;
 import com.skyhigh.domainmodule.model.constants.RecipientType;
+import lombok.experimental.SuperBuilder;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.lang.Nullable;
@@ -21,6 +22,7 @@ import jakarta.annotation.Generated;
  */
 
 @Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-15T17:53:53.431940-04:00[America/Halifax]", comments = "Generator version: 7.12.0")
+@SuperBuilder
 public class NotificationDto {
 
   private @Nullable Long id;
