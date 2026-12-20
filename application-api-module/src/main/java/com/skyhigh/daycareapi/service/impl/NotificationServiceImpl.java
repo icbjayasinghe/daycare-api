@@ -1,0 +1,61 @@
+package com.skyhigh.daycareapi.service.impl;
+
+import com.skyhigh.daycareapi.repository.NotificationRepository;
+import com.skyhigh.daycareapi.service.NotificationService;
+import com.skyhigh.daycareapi.util.convertor.NotificationConvertor;
+import com.skyhigh.domainmodule.model.Notification;
+import com.skyhigh.domainmodule.model.constants.NotificationType;
+import com.skyhigh.domainmodule.model.constants.RecipientType;
+import com.skyhigh.domainmodule.model.dto.NotificationDto;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Limit;
+
+import java.time.OffsetDateTime;
+import java.util.List;
+
+@Service
+public class NotificationServiceImpl implements NotificationService {
+
+    @Autowired
+    private NotificationRepository notificationRepository;
+
+    @Autowired
+    private NotificationConvertor notificationConvertor;
+
+    @Override
+    public void createNotification(Long recipientId, RecipientType recipientType, String title, String message, NotificationType notificationType, String referenceType, Long referenceId) {
+        Notification notification = new Notification();
+        notification.setRecipientId(recipientId);
+        notification.setRecipientType(recipientType);
+        notification.setTitle(title);
+        notification.setMessage(message);
+        notification.setNotificationType(notificationType);
+        notification.setReferenceType(referenceType);
+        notification.setReferenceId(referenceId);
+        notification.setCreatedAt(OffsetDateTime.now());
+        notification.setUpdatedAt(OffsetDateTime.now());
+        notification.setIsRead(false);
+
+        Notification res = notificationRepository.save(notification);
+
+    }
+
+//    @Override
+//    public List<Notification> getNotifications(Long recipientId, int size) {
+//        Limit limit = new Limit(0,size);
+//        List<Notification> notifications = notificationRepository.findByRecipientIdOrderByCreatedAtDesc(recipientId, limit);
+//        return notifications;
+//    }
+
+    @Override
+    public List<NotificationDto> getNotifications(Long recipientId, RecipientType recipientType, Integer size) {
+//        if(page == null || size == null){
+//            page = 1;
+//        }
+        List<Notification> notifications = notificationRepository.findByRecipientIdOrderByCreatedAtDesc(recipientId, PageRequest.of(0, size));
+        List<NotificationDto> notificationDtos = notifications.stream().map(notification -> notificationConvertor.convert(notification)).toList();
+        return notificationDtos;
+    }
+}

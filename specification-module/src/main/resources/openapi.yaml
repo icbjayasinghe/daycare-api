@@ -1583,6 +1583,38 @@ paths:
           required: true
           schema:
             $ref: '#/components/schemas/RecipientType'
+        - name: size
+          in: query
+          schema:
+            type: integer
+            default: 10
+      responses:
+        '200':
+          description: Notifications retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/NotificationDto'
+  /notifications/pages:
+    get:
+      tags:
+        - Notifications
+      summary: Get notifications pages
+      operationId: getNotificationsPages
+      parameters:
+        - name: recipientId
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: recipientType
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/RecipientType'
         - name: unreadOnly
           in: query
           schema:

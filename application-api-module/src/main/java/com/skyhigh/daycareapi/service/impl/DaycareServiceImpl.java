@@ -1,9 +1,8 @@
 package com.skyhigh.daycareapi.service.impl;
 
-import com.skyhigh.domainmodule.model.constants.ApplicationStatus;
-import com.skyhigh.domainmodule.model.DaycareConfig;
-import com.skyhigh.domainmodule.model.constants.DaycareStatus;
-import com.skyhigh.domainmodule.model.constants.EnrollmentStatus;
+import com.skyhigh.daycareapi.service.NotificationService;
+import com.skyhigh.domainmodule.model.*;
+import com.skyhigh.domainmodule.model.constants.*;
 import com.skyhigh.daycareapi.model.constants.Role;
 import com.skyhigh.daycareapi.model.dto.*;
 import com.skyhigh.domainmodule.model.facility.DayCare;
@@ -15,6 +14,7 @@ import com.skyhigh.daycareapi.service.KeycloakUserService;
 import com.skyhigh.daycareapi.util.convertor.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
@@ -63,11 +63,14 @@ public class DaycareServiceImpl implements DaycareService {
     ApplicationService applicationService;
 
     @Autowired
+    NotificationService notificationService;
+
+    @Autowired
     private DayCareApplicationConvertor dayCareApplicationConvertor;
 
     @Override
     public DayCareDto createDayCare(DayCareDto dayCareDto) {
-        com.skyhigh.domainmodule.model.Address address = addressToAddressDto.toEntity(dayCareDto.getAddress());
+        Address address = addressToAddressDto.toEntity(dayCareDto.getAddress());
         address = addressRepository.save(address);
 
         Owner owner = ownerConvertor.toEntity(dayCareDto.getOwners().getFirst());
@@ -126,9 +129,9 @@ public class DaycareServiceImpl implements DaycareService {
                         HttpStatus.NOT_FOUND,
                         "Daycare not found with id: " + dayCareDto.getId()
                 ));
-        com.skyhigh.domainmodule.model.Address existingAddress = existingDayCare.getAddress();
+        Address existingAddress = existingDayCare.getAddress();
 
-        com.skyhigh.domainmodule.model.Address updatedAddress = addressToAddressDto.toEntity(
+        Address updatedAddress = addressToAddressDto.toEntity(
                 dayCareDto.getAddress()
         );
 
@@ -150,7 +153,7 @@ public class DaycareServiceImpl implements DaycareService {
         return daycareConvertor.convert(dayCare);
     }
 
-    private DaycareStatus changeDaycareStatus(com.skyhigh.domainmodule.model.User user, @Valid DaycareStatus status) {
+    private DaycareStatus changeDaycareStatus(User user, @Valid DaycareStatus status) {
         if  (status == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Daycare status is required");
         } else if (status == DaycareStatus.APPROVED) {
@@ -164,7 +167,7 @@ public class DaycareServiceImpl implements DaycareService {
 
     @Override
     public DayCareApplicationDto daycareRequestByParent(String parentEmail, Long daycareId, ChildRequestDto childRequestDto) {
-        com.skyhigh.domainmodule.model.Child child = childRepository.findById(childRequestDto.getChild().getId())
+        Child child = childRepository.findById(childRequestDto.getChild().getId())
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Child not found with id: " + childRequestDto.getChild().getId()
@@ -175,13 +178,25 @@ public class DaycareServiceImpl implements DaycareService {
                         "Daycare not found with id: " + daycareId
                 ));
 
-        com.skyhigh.domainmodule.model.DayCareApplication application = com.skyhigh.domainmodule.model.DayCareApplication.builder()
+        DayCareApplication application = DayCareApplication.builder()
                 .child(child)
                 .dayCare(dayCare)
                 .appliedAt(LocalDateTime.now())
                 .status(ApplicationStatus.PENDING)
                 .build();
-        com.skyhigh.domainmodule.model.DayCareApplication res = dayCareApplicationRepository.save(application);
+
+
+        DayCareApplication res = dayCareApplicationRepository.save(application);
+
+        Long recipientId = dayCare.getId();
+        RecipientType recipientType = RecipientType.DAYCARE;
+        String title = "New Daycare Application";
+        String message = "A new daycare application has been submitted.";
+        NotificationType notificationType = NotificationType.APPLICATION;
+        String referenceType = "DayCareApplication";
+        Long referenceId = res.getId();
+        notificationService.createNotification(recipientId, recipientType, title, message, notificationType, referenceType, referenceId);
+
         return dayCareApplicationConvertor.convert(res);
     }
 

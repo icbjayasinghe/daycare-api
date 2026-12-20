@@ -13,6 +13,7 @@ import com.skyhigh.domainmodule.model.dto.NotificationRequestDto;
 import com.skyhigh.domainmodule.model.constants.RecipientType;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -28,6 +29,7 @@ import org.springframework.web.context.request.NativeWebRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 
+import java.util.List;
 import java.util.Optional;
 import jakarta.annotation.Generated;
 
@@ -157,10 +159,7 @@ public interface NotificationsApi {
      *
      * @param recipientId  (required)
      * @param recipientType  (required)
-     * @param unreadOnly  (optional, default to false)
-     * @param page  (optional, default to 0)
      * @param size  (optional, default to 10)
-     * @param sort  (optional)
      * @return Notifications retrieved successfully (status code 200)
      */
     @Operation(
@@ -169,7 +168,7 @@ public interface NotificationsApi {
             tags = { "Notifications" },
             responses = {
                     @ApiResponse(responseCode = "200", description = "Notifications retrieved successfully", content = {
-                            @Content(mediaType = "application/json", schema = @Schema(implementation = NotificationPageDto.class))
+                            @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = NotificationDto.class)))
                     })
             }
     )
@@ -179,7 +178,53 @@ public interface NotificationsApi {
             produces = { "application/json" }
     )
 
-    default ResponseEntity<NotificationPageDto> getNotifications(
+    default ResponseEntity<List<NotificationDto>> getNotifications(
+            @NotNull @Parameter(name = "recipientId", description = "", required = true, in = ParameterIn.QUERY) @Valid @RequestParam(value = "recipientId", required = true) Long recipientId,
+            @NotNull @Parameter(name = "recipientType", description = "", required = true, in = ParameterIn.QUERY) @Valid @RequestParam(value = "recipientType", required = true) RecipientType recipientType,
+            @Parameter(name = "size", description = "", in = ParameterIn.QUERY) @Valid @RequestParam(value = "size", required = false, defaultValue = "10") Integer size
+    ) {
+        getRequest().ifPresent(request -> {
+            for (MediaType mediaType: MediaType.parseMediaTypes(request.getHeader("Accept"))) {
+                if (mediaType.isCompatibleWith(MediaType.valueOf("application/json"))) {
+                    String exampleString = "[ { \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"recipientType\" : \"PARENT\", \"isRead\" : false, \"recipientId\" : 101, \"referenceType\" : \"APPLICATION\", \"id\" : 1, \"notificationType\" : \"APPLICATION\", \"title\" : \"Application Approved\", \"message\" : \"Your daycare application has been approved.\", \"readAt\" : \"2000-01-23T04:56:07.000+00:00\", \"referenceId\" : 5001, \"updatedAt\" : \"2000-01-23T04:56:07.000+00:00\" }, { \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"recipientType\" : \"PARENT\", \"isRead\" : false, \"recipientId\" : 101, \"referenceType\" : \"APPLICATION\", \"id\" : 1, \"notificationType\" : \"APPLICATION\", \"title\" : \"Application Approved\", \"message\" : \"Your daycare application has been approved.\", \"readAt\" : \"2000-01-23T04:56:07.000+00:00\", \"referenceId\" : 5001, \"updatedAt\" : \"2000-01-23T04:56:07.000+00:00\" } ]";
+                    ApiUtil.setExampleResponse(request, "application/json", exampleString);
+                    break;
+                }
+            }
+        });
+        return new ResponseEntity<>(HttpStatus.NOT_IMPLEMENTED);
+
+    }
+
+
+    /**
+     * GET /notifications/pages : Get notifications pages
+     *
+     * @param recipientId  (required)
+     * @param recipientType  (required)
+     * @param unreadOnly  (optional, default to false)
+     * @param page  (optional, default to 0)
+     * @param size  (optional, default to 10)
+     * @param sort  (optional)
+     * @return Notifications retrieved successfully (status code 200)
+     */
+    @Operation(
+            operationId = "getNotificationsPages",
+            summary = "Get notifications pages",
+            tags = { "Notifications" },
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "Notifications retrieved successfully", content = {
+                            @Content(mediaType = "application/json", schema = @Schema(implementation = NotificationPageDto.class))
+                    })
+            }
+    )
+    @RequestMapping(
+            method = RequestMethod.GET,
+            value = "/notifications/pages",
+            produces = { "application/json" }
+    )
+
+    default ResponseEntity<NotificationPageDto> getNotificationsPages(
             @NotNull @Parameter(name = "recipientId", description = "", required = true, in = ParameterIn.QUERY) @Valid @RequestParam(value = "recipientId", required = true) Long recipientId,
             @NotNull @Parameter(name = "recipientType", description = "", required = true, in = ParameterIn.QUERY) @Valid @RequestParam(value = "recipientType", required = true) RecipientType recipientType,
             @Parameter(name = "unreadOnly", description = "", in = ParameterIn.QUERY) @Valid @RequestParam(value = "unreadOnly", required = false, defaultValue = "false") Boolean unreadOnly,
