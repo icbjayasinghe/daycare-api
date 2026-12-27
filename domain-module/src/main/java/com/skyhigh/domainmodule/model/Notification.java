@@ -30,7 +30,7 @@ public class Notification {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private Long id;
+  private @Nullable Long id;
 
   private @Nullable Long recipientId;
 
@@ -42,9 +42,9 @@ public class Notification {
 
   private @Nullable NotificationType notificationType;
 
-  private @Nullable String referenceType;
+  private JsonNullable<String> referenceType = JsonNullable.<String>undefined();
 
-  private @Nullable Long referenceId;
+  private JsonNullable<Long> referenceId = JsonNullable.<Long>undefined();
 
   private @Nullable Boolean isRead;
 
@@ -60,7 +60,7 @@ public class Notification {
   public Notification() {
   }
 
-  public Notification(Long id, @Nullable Long recipientId, @Nullable RecipientType recipientType, @Nullable String title, @Nullable String message, @Nullable NotificationType notificationType, @Nullable String referenceType, @Nullable Long referenceId, @Nullable Boolean isRead, JsonNullable<OffsetDateTime> readAt, @Nullable OffsetDateTime createdAt, @Nullable OffsetDateTime updatedAt) {
+  public Notification(Long id, @Nullable Long recipientId, @Nullable RecipientType recipientType, @Nullable String title, @Nullable String message, @Nullable NotificationType notificationType, JsonNullable<String> referenceType, JsonNullable<Long> referenceId, @Nullable Boolean isRead, JsonNullable<OffsetDateTime> readAt, @Nullable OffsetDateTime createdAt, @Nullable OffsetDateTime updatedAt) {
     this.id = id;
     this.recipientId = recipientId;
     this.recipientType = recipientType;

@@ -33,6 +33,10 @@ public class NotificationPageDto {
 
   private @Nullable Boolean last;
 
+  private @Nullable Integer numberOfElements;
+
+  private @Nullable Boolean empty;
+
   public NotificationPageDto content(List<@Valid NotificationDto> content) {
     this.content = content;
     return this;
@@ -50,7 +54,7 @@ public class NotificationPageDto {
    * Get content
    * @return content
    */
-  @Valid 
+  @Valid
   @Schema(name = "content", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("content")
   public List<@Valid NotificationDto> getContent() {
@@ -70,7 +74,7 @@ public class NotificationPageDto {
    * Get totalElements
    * @return totalElements
    */
-  
+
   @Schema(name = "totalElements", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("totalElements")
   public Long getTotalElements() {
@@ -90,7 +94,7 @@ public class NotificationPageDto {
    * Get totalPages
    * @return totalPages
    */
-  
+
   @Schema(name = "totalPages", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("totalPages")
   public Integer getTotalPages() {
@@ -110,7 +114,7 @@ public class NotificationPageDto {
    * Get size
    * @return size
    */
-  
+
   @Schema(name = "size", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("size")
   public Integer getSize() {
@@ -130,7 +134,7 @@ public class NotificationPageDto {
    * Get number
    * @return number
    */
-  
+
   @Schema(name = "number", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("number")
   public Integer getNumber() {
@@ -150,7 +154,7 @@ public class NotificationPageDto {
    * Get first
    * @return first
    */
-  
+
   @Schema(name = "first", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("first")
   public Boolean getFirst() {
@@ -170,7 +174,7 @@ public class NotificationPageDto {
    * Get last
    * @return last
    */
-  
+
   @Schema(name = "last", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("last")
   public Boolean getLast() {
@@ -179,6 +183,46 @@ public class NotificationPageDto {
 
   public void setLast(Boolean last) {
     this.last = last;
+  }
+
+  public NotificationPageDto numberOfElements(Integer numberOfElements) {
+    this.numberOfElements = numberOfElements;
+    return this;
+  }
+
+  /**
+   * Get numberOfElements
+   * @return numberOfElements
+   */
+
+  @Schema(name = "numberOfElements", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("numberOfElements")
+  public Integer getNumberOfElements() {
+    return numberOfElements;
+  }
+
+  public void setNumberOfElements(Integer numberOfElements) {
+    this.numberOfElements = numberOfElements;
+  }
+
+  public NotificationPageDto empty(Boolean empty) {
+    this.empty = empty;
+    return this;
+  }
+
+  /**
+   * Get empty
+   * @return empty
+   */
+
+  @Schema(name = "empty", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("empty")
+  public Boolean getEmpty() {
+    return empty;
+  }
+
+  public void setEmpty(Boolean empty) {
+    this.empty = empty;
   }
 
   @Override
@@ -191,17 +235,19 @@ public class NotificationPageDto {
     }
     NotificationPageDto notificationPageDto = (NotificationPageDto) o;
     return Objects.equals(this.content, notificationPageDto.content) &&
-        Objects.equals(this.totalElements, notificationPageDto.totalElements) &&
-        Objects.equals(this.totalPages, notificationPageDto.totalPages) &&
-        Objects.equals(this.size, notificationPageDto.size) &&
-        Objects.equals(this.number, notificationPageDto.number) &&
-        Objects.equals(this.first, notificationPageDto.first) &&
-        Objects.equals(this.last, notificationPageDto.last);
+            Objects.equals(this.totalElements, notificationPageDto.totalElements) &&
+            Objects.equals(this.totalPages, notificationPageDto.totalPages) &&
+            Objects.equals(this.size, notificationPageDto.size) &&
+            Objects.equals(this.number, notificationPageDto.number) &&
+            Objects.equals(this.first, notificationPageDto.first) &&
+            Objects.equals(this.last, notificationPageDto.last) &&
+            Objects.equals(this.numberOfElements, notificationPageDto.numberOfElements) &&
+            Objects.equals(this.empty, notificationPageDto.empty);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(content, totalElements, totalPages, size, number, first, last);
+    return Objects.hash(content, totalElements, totalPages, size, number, first, last, numberOfElements, empty);
   }
 
   @Override
@@ -215,6 +261,8 @@ public class NotificationPageDto {
     sb.append("    number: ").append(toIndentedString(number)).append("\n");
     sb.append("    first: ").append(toIndentedString(first)).append("\n");
     sb.append("    last: ").append(toIndentedString(last)).append("\n");
+    sb.append("    numberOfElements: ").append(toIndentedString(numberOfElements)).append("\n");
+    sb.append("    empty: ").append(toIndentedString(empty)).append("\n");
     sb.append("}");
     return sb.toString();
   }

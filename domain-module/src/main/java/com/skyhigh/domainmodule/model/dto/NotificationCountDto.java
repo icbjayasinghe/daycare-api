@@ -26,7 +26,7 @@ public class NotificationCountDto {
    * Get unreadCount
    * @return unreadCount
    */
-  
+
   @Schema(name = "unreadCount", example = "5", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("unreadCount")
   public Long getUnreadCount() {

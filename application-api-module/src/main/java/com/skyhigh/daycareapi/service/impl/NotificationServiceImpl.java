@@ -7,10 +7,10 @@ import com.skyhigh.domainmodule.model.Notification;
 import com.skyhigh.domainmodule.model.constants.NotificationType;
 import com.skyhigh.domainmodule.model.constants.RecipientType;
 import com.skyhigh.domainmodule.model.dto.NotificationDto;
+import org.openapitools.jackson.nullable.JsonNullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
-import org.springframework.data.domain.Limit;
 
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -25,7 +25,7 @@ public class NotificationServiceImpl implements NotificationService {
     private NotificationConvertor notificationConvertor;
 
     @Override
-    public void createNotification(Long recipientId, RecipientType recipientType, String title, String message, NotificationType notificationType, String referenceType, Long referenceId) {
+    public void createNotification(Long recipientId, RecipientType recipientType, String title, String message, NotificationType notificationType, JsonNullable<String> referenceType, JsonNullable<Long> referenceId) {
         Notification notification = new Notification();
         notification.setRecipientId(recipientId);
         notification.setRecipientType(recipientType);

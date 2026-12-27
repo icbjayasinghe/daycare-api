@@ -37,9 +37,9 @@ public class NotificationDto {
 
   private @Nullable NotificationType notificationType;
 
-  private @Nullable String referenceType;
+  private JsonNullable<String> referenceType = JsonNullable.<String>undefined();
 
-  private @Nullable Long referenceId;
+  private JsonNullable<Long> referenceId = JsonNullable.<Long>undefined();
 
   private @Nullable Boolean isRead;
 
@@ -61,8 +61,8 @@ public class NotificationDto {
    * Get id
    * @return id
    */
-  
-  @Schema(name = "id", example = "1", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+
+  @Schema(name = "id", accessMode = Schema.AccessMode.READ_ONLY, example = "1", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("id")
   public Long getId() {
     return id;
@@ -81,7 +81,7 @@ public class NotificationDto {
    * Get recipientId
    * @return recipientId
    */
-  
+
   @Schema(name = "recipientId", example = "101", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("recipientId")
   public Long getRecipientId() {
@@ -101,7 +101,7 @@ public class NotificationDto {
    * Get recipientType
    * @return recipientType
    */
-  @Valid 
+  @Valid
   @Schema(name = "recipientType", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("recipientType")
   public RecipientType getRecipientType() {
@@ -121,8 +121,8 @@ public class NotificationDto {
    * Get title
    * @return title
    */
-  
-  @Schema(name = "title", example = "Application Approved", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+
+  @Schema(name = "title", example = "Enrollment Approved", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("title")
   public String getTitle() {
     return title;
@@ -141,8 +141,8 @@ public class NotificationDto {
    * Get message
    * @return message
    */
-  
-  @Schema(name = "message", example = "Your daycare application has been approved.", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+
+  @Schema(name = "message", example = "Your daycare enrollment has been approved.", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("message")
   public String getMessage() {
     return message;
@@ -161,7 +161,7 @@ public class NotificationDto {
    * Get notificationType
    * @return notificationType
    */
-  @Valid 
+  @Valid
   @Schema(name = "notificationType", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("notificationType")
   public NotificationType getNotificationType() {
@@ -173,7 +173,7 @@ public class NotificationDto {
   }
 
   public NotificationDto referenceType(String referenceType) {
-    this.referenceType = referenceType;
+    this.referenceType = JsonNullable.of(referenceType);
     return this;
   }
 
@@ -181,19 +181,19 @@ public class NotificationDto {
    * Get referenceType
    * @return referenceType
    */
-  
+
   @Schema(name = "referenceType", example = "APPLICATION", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("referenceType")
-  public String getReferenceType() {
+  public JsonNullable<String> getReferenceType() {
     return referenceType;
   }
 
-  public void setReferenceType(String referenceType) {
+  public void setReferenceType(JsonNullable<String> referenceType) {
     this.referenceType = referenceType;
   }
 
   public NotificationDto referenceId(Long referenceId) {
-    this.referenceId = referenceId;
+    this.referenceId = JsonNullable.of(referenceId);
     return this;
   }
 
@@ -201,14 +201,14 @@ public class NotificationDto {
    * Get referenceId
    * @return referenceId
    */
-  
+
   @Schema(name = "referenceId", example = "5001", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("referenceId")
-  public Long getReferenceId() {
+  public JsonNullable<Long> getReferenceId() {
     return referenceId;
   }
 
-  public void setReferenceId(Long referenceId) {
+  public void setReferenceId(JsonNullable<Long> referenceId) {
     this.referenceId = referenceId;
   }
 
@@ -221,7 +221,7 @@ public class NotificationDto {
    * Get isRead
    * @return isRead
    */
-  
+
   @Schema(name = "isRead", example = "false", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("isRead")
   public Boolean getIsRead() {
@@ -241,7 +241,7 @@ public class NotificationDto {
    * Get readAt
    * @return readAt
    */
-  @Valid 
+  @Valid
   @Schema(name = "readAt", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("readAt")
   public JsonNullable<OffsetDateTime> getReadAt() {
@@ -261,7 +261,7 @@ public class NotificationDto {
    * Get createdAt
    * @return createdAt
    */
-  @Valid 
+  @Valid
   @Schema(name = "createdAt", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("createdAt")
   public OffsetDateTime getCreatedAt() {
@@ -281,7 +281,7 @@ public class NotificationDto {
    * Get updatedAt
    * @return updatedAt
    */
-  @Valid 
+  @Valid
   @Schema(name = "updatedAt", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("updatedAt")
   public OffsetDateTime getUpdatedAt() {
@@ -302,17 +302,17 @@ public class NotificationDto {
     }
     NotificationDto notificationDto = (NotificationDto) o;
     return Objects.equals(this.id, notificationDto.id) &&
-        Objects.equals(this.recipientId, notificationDto.recipientId) &&
-        Objects.equals(this.recipientType, notificationDto.recipientType) &&
-        Objects.equals(this.title, notificationDto.title) &&
-        Objects.equals(this.message, notificationDto.message) &&
-        Objects.equals(this.notificationType, notificationDto.notificationType) &&
-        Objects.equals(this.referenceType, notificationDto.referenceType) &&
-        Objects.equals(this.referenceId, notificationDto.referenceId) &&
-        Objects.equals(this.isRead, notificationDto.isRead) &&
-        equalsNullable(this.readAt, notificationDto.readAt) &&
-        Objects.equals(this.createdAt, notificationDto.createdAt) &&
-        Objects.equals(this.updatedAt, notificationDto.updatedAt);
+            Objects.equals(this.recipientId, notificationDto.recipientId) &&
+            Objects.equals(this.recipientType, notificationDto.recipientType) &&
+            Objects.equals(this.title, notificationDto.title) &&
+            Objects.equals(this.message, notificationDto.message) &&
+            Objects.equals(this.notificationType, notificationDto.notificationType) &&
+            equalsNullable(this.referenceType, notificationDto.referenceType) &&
+            equalsNullable(this.referenceId, notificationDto.referenceId) &&
+            Objects.equals(this.isRead, notificationDto.isRead) &&
+            equalsNullable(this.readAt, notificationDto.readAt) &&
+            Objects.equals(this.createdAt, notificationDto.createdAt) &&
+            Objects.equals(this.updatedAt, notificationDto.updatedAt);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -321,7 +321,7 @@ public class NotificationDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, recipientId, recipientType, title, message, notificationType, referenceType, referenceId, isRead, hashCodeNullable(readAt), createdAt, updatedAt);
+    return Objects.hash(id, recipientId, recipientType, title, message, notificationType, hashCodeNullable(referenceType), hashCodeNullable(referenceId), isRead, hashCodeNullable(readAt), createdAt, updatedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
