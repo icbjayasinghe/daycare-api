@@ -20,7 +20,9 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
         "com.skyhigh.daycareapi.repository",
         "com.skyhigh.daycareapi.config.swagger",
         "com.skyhigh.daycareapi.util.convertor",
-        "com.skyhigh.daycareapi.billing"
+        "com.skyhigh.daycareapi.billing",
+        "com.skyhigh.daycareapi.config.websocket",
+        "com.skyhigh.daycareapi.messaging"
 })
 @EntityScan(basePackages = {
         "com.skyhigh.daycareapi",

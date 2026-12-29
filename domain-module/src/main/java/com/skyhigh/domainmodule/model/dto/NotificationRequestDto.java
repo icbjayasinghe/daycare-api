@@ -1,9 +1,11 @@
 package com.skyhigh.domainmodule.model.dto;
 
+import java.util.Arrays;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.skyhigh.domainmodule.model.constants.NotificationType;
 import com.skyhigh.domainmodule.model.constants.RecipientType;
+import org.openapitools.jackson.nullable.JsonNullable;
 import org.springframework.lang.Nullable;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
@@ -29,9 +31,9 @@ public class NotificationRequestDto {
 
   private NotificationType notificationType;
 
-  private @Nullable String referenceType;
+  private JsonNullable<String> referenceType = JsonNullable.<String>undefined();
 
-  private @Nullable Long referenceId;
+  private JsonNullable<Long> referenceId = JsonNullable.<Long>undefined();
 
   public NotificationRequestDto() {
     super();
@@ -57,7 +59,7 @@ public class NotificationRequestDto {
    * Get recipientId
    * @return recipientId
    */
-  @NotNull 
+  @NotNull
   @Schema(name = "recipientId", example = "101", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("recipientId")
   public Long getRecipientId() {
@@ -77,7 +79,7 @@ public class NotificationRequestDto {
    * Get recipientType
    * @return recipientType
    */
-  @NotNull @Valid 
+  @NotNull @Valid
   @Schema(name = "recipientType", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("recipientType")
   public RecipientType getRecipientType() {
@@ -97,8 +99,8 @@ public class NotificationRequestDto {
    * Get title
    * @return title
    */
-  @NotNull 
-  @Schema(name = "title", example = "Application Approved", requiredMode = Schema.RequiredMode.REQUIRED)
+  @NotNull
+  @Schema(name = "title", example = "Enrollment Approved", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("title")
   public String getTitle() {
     return title;
@@ -117,8 +119,8 @@ public class NotificationRequestDto {
    * Get message
    * @return message
    */
-  @NotNull 
-  @Schema(name = "message", example = "Your daycare application has been approved.", requiredMode = Schema.RequiredMode.REQUIRED)
+  @NotNull
+  @Schema(name = "message", example = "Your daycare enrollment has been approved.", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("message")
   public String getMessage() {
     return message;
@@ -137,7 +139,7 @@ public class NotificationRequestDto {
    * Get notificationType
    * @return notificationType
    */
-  @NotNull @Valid 
+  @NotNull @Valid
   @Schema(name = "notificationType", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("notificationType")
   public NotificationType getNotificationType() {
@@ -149,7 +151,7 @@ public class NotificationRequestDto {
   }
 
   public NotificationRequestDto referenceType(String referenceType) {
-    this.referenceType = referenceType;
+    this.referenceType = JsonNullable.of(referenceType);
     return this;
   }
 
@@ -157,19 +159,19 @@ public class NotificationRequestDto {
    * Get referenceType
    * @return referenceType
    */
-  
+
   @Schema(name = "referenceType", example = "APPLICATION", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("referenceType")
-  public String getReferenceType() {
+  public JsonNullable<String> getReferenceType() {
     return referenceType;
   }
 
-  public void setReferenceType(String referenceType) {
+  public void setReferenceType(JsonNullable<String> referenceType) {
     this.referenceType = referenceType;
   }
 
   public NotificationRequestDto referenceId(Long referenceId) {
-    this.referenceId = referenceId;
+    this.referenceId = JsonNullable.of(referenceId);
     return this;
   }
 
@@ -177,14 +179,14 @@ public class NotificationRequestDto {
    * Get referenceId
    * @return referenceId
    */
-  
+
   @Schema(name = "referenceId", example = "5001", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("referenceId")
-  public Long getReferenceId() {
+  public JsonNullable<Long> getReferenceId() {
     return referenceId;
   }
 
-  public void setReferenceId(Long referenceId) {
+  public void setReferenceId(JsonNullable<Long> referenceId) {
     this.referenceId = referenceId;
   }
 
@@ -198,17 +200,28 @@ public class NotificationRequestDto {
     }
     NotificationRequestDto notificationRequestDto = (NotificationRequestDto) o;
     return Objects.equals(this.recipientId, notificationRequestDto.recipientId) &&
-        Objects.equals(this.recipientType, notificationRequestDto.recipientType) &&
-        Objects.equals(this.title, notificationRequestDto.title) &&
-        Objects.equals(this.message, notificationRequestDto.message) &&
-        Objects.equals(this.notificationType, notificationRequestDto.notificationType) &&
-        Objects.equals(this.referenceType, notificationRequestDto.referenceType) &&
-        Objects.equals(this.referenceId, notificationRequestDto.referenceId);
+            Objects.equals(this.recipientType, notificationRequestDto.recipientType) &&
+            Objects.equals(this.title, notificationRequestDto.title) &&
+            Objects.equals(this.message, notificationRequestDto.message) &&
+            Objects.equals(this.notificationType, notificationRequestDto.notificationType) &&
+            equalsNullable(this.referenceType, notificationRequestDto.referenceType) &&
+            equalsNullable(this.referenceId, notificationRequestDto.referenceId);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(recipientId, recipientType, title, message, notificationType, referenceType, referenceId);
+    return Objects.hash(recipientId, recipientType, title, message, notificationType, hashCodeNullable(referenceType), hashCodeNullable(referenceId));
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override

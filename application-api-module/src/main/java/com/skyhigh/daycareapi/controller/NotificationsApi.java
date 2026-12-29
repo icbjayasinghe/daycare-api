@@ -17,6 +17,7 @@ import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.enums.ParameterIn;
 import org.springframework.http.HttpStatus;
@@ -44,20 +45,26 @@ public interface NotificationsApi {
 
     /**
      * POST /notifications : Create notification
+     * Creates and persists a notification for a recipient. Restrict this endpoint to trusted backend users or authorized administrators.
      *
      * @param notificationRequestDto  (required)
      * @return Notification created successfully (status code 201)
      *         or Invalid request (status code 400)
+     *         or Unauthorized (status code 401)
+     *         or Forbidden (status code 403)
      */
     @Operation(
             operationId = "createNotification",
             summary = "Create notification",
+            description = "Creates and persists a notification for a recipient. Restrict this endpoint to trusted backend users or authorized administrators.",
             tags = { "Notifications" },
             responses = {
                     @ApiResponse(responseCode = "201", description = "Notification created successfully", content = {
                             @Content(mediaType = "application/json", schema = @Schema(implementation = NotificationDto.class))
                     }),
-                    @ApiResponse(responseCode = "400", description = "Invalid request")
+                    @ApiResponse(responseCode = "400", description = "Invalid request"),
+                    @ApiResponse(responseCode = "401", description = "Unauthorized"),
+                    @ApiResponse(responseCode = "403", description = "Forbidden")
             }
     )
     @RequestMapping(
@@ -73,7 +80,7 @@ public interface NotificationsApi {
         getRequest().ifPresent(request -> {
             for (MediaType mediaType: MediaType.parseMediaTypes(request.getHeader("Accept"))) {
                 if (mediaType.isCompatibleWith(MediaType.valueOf("application/json"))) {
-                    String exampleString = "{ \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"recipientType\" : \"PARENT\", \"isRead\" : false, \"recipientId\" : 101, \"referenceType\" : \"APPLICATION\", \"id\" : 1, \"notificationType\" : \"APPLICATION\", \"title\" : \"Application Approved\", \"message\" : \"Your daycare application has been approved.\", \"readAt\" : \"2000-01-23T04:56:07.000+00:00\", \"referenceId\" : 5001, \"updatedAt\" : \"2000-01-23T04:56:07.000+00:00\" }";
+                    String exampleString = "{ \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"recipientType\" : \"PARENT\", \"isRead\" : false, \"recipientId\" : 101, \"referenceType\" : \"APPLICATION\", \"id\" : 1, \"notificationType\" : \"APPLICATION\", \"title\" : \"Enrollment Approved\", \"message\" : \"Your daycare enrollment has been approved.\", \"readAt\" : \"2000-01-23T04:56:07.000+00:00\", \"referenceId\" : 5001, \"updatedAt\" : \"2000-01-23T04:56:07.000+00:00\" }";
                     ApiUtil.setExampleResponse(request, "application/json", exampleString);
                     break;
                 }
@@ -89,6 +96,7 @@ public interface NotificationsApi {
      *
      * @param notificationId  (required)
      * @return Notification deleted successfully (status code 204)
+     *         or Unauthorized (status code 401)
      *         or Notification not found (status code 404)
      */
     @Operation(
@@ -97,6 +105,7 @@ public interface NotificationsApi {
             tags = { "Notifications" },
             responses = {
                     @ApiResponse(responseCode = "204", description = "Notification deleted successfully"),
+                    @ApiResponse(responseCode = "401", description = "Unauthorized"),
                     @ApiResponse(responseCode = "404", description = "Notification not found")
             }
     )
@@ -118,6 +127,7 @@ public interface NotificationsApi {
      *
      * @param notificationId  (required)
      * @return Notification retrieved successfully (status code 200)
+     *         or Unauthorized (status code 401)
      *         or Notification not found (status code 404)
      */
     @Operation(
@@ -128,6 +138,7 @@ public interface NotificationsApi {
                     @ApiResponse(responseCode = "200", description = "Notification retrieved successfully", content = {
                             @Content(mediaType = "application/json", schema = @Schema(implementation = NotificationDto.class))
                     }),
+                    @ApiResponse(responseCode = "401", description = "Unauthorized"),
                     @ApiResponse(responseCode = "404", description = "Notification not found")
             }
     )
@@ -143,7 +154,7 @@ public interface NotificationsApi {
         getRequest().ifPresent(request -> {
             for (MediaType mediaType: MediaType.parseMediaTypes(request.getHeader("Accept"))) {
                 if (mediaType.isCompatibleWith(MediaType.valueOf("application/json"))) {
-                    String exampleString = "{ \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"recipientType\" : \"PARENT\", \"isRead\" : false, \"recipientId\" : 101, \"referenceType\" : \"APPLICATION\", \"id\" : 1, \"notificationType\" : \"APPLICATION\", \"title\" : \"Application Approved\", \"message\" : \"Your daycare application has been approved.\", \"readAt\" : \"2000-01-23T04:56:07.000+00:00\", \"referenceId\" : 5001, \"updatedAt\" : \"2000-01-23T04:56:07.000+00:00\" }";
+                    String exampleString = "{ \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"recipientType\" : \"PARENT\", \"isRead\" : false, \"recipientId\" : 101, \"referenceType\" : \"APPLICATION\", \"id\" : 1, \"notificationType\" : \"APPLICATION\", \"title\" : \"Enrollment Approved\", \"message\" : \"Your daycare enrollment has been approved.\", \"readAt\" : \"2000-01-23T04:56:07.000+00:00\", \"referenceId\" : 5001, \"updatedAt\" : \"2000-01-23T04:56:07.000+00:00\" }";
                     ApiUtil.setExampleResponse(request, "application/json", exampleString);
                     break;
                 }
@@ -155,21 +166,27 @@ public interface NotificationsApi {
 
 
     /**
-     * GET /notifications : Get notifications
+     * GET /notifications : Get latest notifications
+     * Retrieves the latest notifications for a specific recipient, ordered by creation date descending.
      *
      * @param recipientId  (required)
      * @param recipientType  (required)
-     * @param size  (optional, default to 10)
-     * @return Notifications retrieved successfully (status code 200)
+     * @param size Maximum number of notifications to retrieve. (optional, default to 5)
+     * @return Latest notifications retrieved successfully (status code 200)
+     *         or Invalid request (status code 400)
+     *         or Unauthorized (status code 401)
      */
     @Operation(
             operationId = "getNotifications",
-            summary = "Get notifications",
+            summary = "Get latest notifications",
+            description = "Retrieves the latest notifications for a specific recipient, ordered by creation date descending.",
             tags = { "Notifications" },
             responses = {
-                    @ApiResponse(responseCode = "200", description = "Notifications retrieved successfully", content = {
+                    @ApiResponse(responseCode = "200", description = "Latest notifications retrieved successfully", content = {
                             @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = NotificationDto.class)))
-                    })
+                    }),
+                    @ApiResponse(responseCode = "400", description = "Invalid request"),
+                    @ApiResponse(responseCode = "401", description = "Unauthorized")
             }
     )
     @RequestMapping(
@@ -181,12 +198,12 @@ public interface NotificationsApi {
     default ResponseEntity<List<NotificationDto>> getNotifications(
             @NotNull @Parameter(name = "recipientId", description = "", required = true, in = ParameterIn.QUERY) @Valid @RequestParam(value = "recipientId", required = true) Long recipientId,
             @NotNull @Parameter(name = "recipientType", description = "", required = true, in = ParameterIn.QUERY) @Valid @RequestParam(value = "recipientType", required = true) RecipientType recipientType,
-            @Parameter(name = "size", description = "", in = ParameterIn.QUERY) @Valid @RequestParam(value = "size", required = false, defaultValue = "10") Integer size
+            @Min(1) @Max(100) @Parameter(name = "size", description = "Maximum number of notifications to retrieve.", in = ParameterIn.QUERY) @Valid @RequestParam(value = "size", required = false, defaultValue = "5") Integer size
     ) {
         getRequest().ifPresent(request -> {
             for (MediaType mediaType: MediaType.parseMediaTypes(request.getHeader("Accept"))) {
                 if (mediaType.isCompatibleWith(MediaType.valueOf("application/json"))) {
-                    String exampleString = "[ { \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"recipientType\" : \"PARENT\", \"isRead\" : false, \"recipientId\" : 101, \"referenceType\" : \"APPLICATION\", \"id\" : 1, \"notificationType\" : \"APPLICATION\", \"title\" : \"Application Approved\", \"message\" : \"Your daycare application has been approved.\", \"readAt\" : \"2000-01-23T04:56:07.000+00:00\", \"referenceId\" : 5001, \"updatedAt\" : \"2000-01-23T04:56:07.000+00:00\" }, { \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"recipientType\" : \"PARENT\", \"isRead\" : false, \"recipientId\" : 101, \"referenceType\" : \"APPLICATION\", \"id\" : 1, \"notificationType\" : \"APPLICATION\", \"title\" : \"Application Approved\", \"message\" : \"Your daycare application has been approved.\", \"readAt\" : \"2000-01-23T04:56:07.000+00:00\", \"referenceId\" : 5001, \"updatedAt\" : \"2000-01-23T04:56:07.000+00:00\" } ]";
+                    String exampleString = "[ { \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"recipientType\" : \"PARENT\", \"isRead\" : false, \"recipientId\" : 101, \"referenceType\" : \"APPLICATION\", \"id\" : 1, \"notificationType\" : \"APPLICATION\", \"title\" : \"Enrollment Approved\", \"message\" : \"Your daycare enrollment has been approved.\", \"readAt\" : \"2000-01-23T04:56:07.000+00:00\", \"referenceId\" : 5001, \"updatedAt\" : \"2000-01-23T04:56:07.000+00:00\" }, { \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"recipientType\" : \"PARENT\", \"isRead\" : false, \"recipientId\" : 101, \"referenceType\" : \"APPLICATION\", \"id\" : 1, \"notificationType\" : \"APPLICATION\", \"title\" : \"Enrollment Approved\", \"message\" : \"Your daycare enrollment has been approved.\", \"readAt\" : \"2000-01-23T04:56:07.000+00:00\", \"referenceId\" : 5001, \"updatedAt\" : \"2000-01-23T04:56:07.000+00:00\" } ]";
                     ApiUtil.setExampleResponse(request, "application/json", exampleString);
                     break;
                 }
@@ -198,24 +215,30 @@ public interface NotificationsApi {
 
 
     /**
-     * GET /notifications/pages : Get notifications pages
+     * GET /notifications/pages : Get paginated notifications
+     * Retrieves notification history with pagination, sorting, and optional unread filtering.
      *
      * @param recipientId  (required)
      * @param recipientType  (required)
      * @param unreadOnly  (optional, default to false)
      * @param page  (optional, default to 0)
      * @param size  (optional, default to 10)
-     * @param sort  (optional)
+     * @param sort Sorting criteria. Example createdAt,desc. (optional, default to createdAt,desc)
      * @return Notifications retrieved successfully (status code 200)
+     *         or Invalid pagination or sorting parameters (status code 400)
+     *         or Unauthorized (status code 401)
      */
     @Operation(
             operationId = "getNotificationsPages",
-            summary = "Get notifications pages",
+            summary = "Get paginated notifications",
+            description = "Retrieves notification history with pagination, sorting, and optional unread filtering.",
             tags = { "Notifications" },
             responses = {
                     @ApiResponse(responseCode = "200", description = "Notifications retrieved successfully", content = {
                             @Content(mediaType = "application/json", schema = @Schema(implementation = NotificationPageDto.class))
-                    })
+                    }),
+                    @ApiResponse(responseCode = "400", description = "Invalid pagination or sorting parameters"),
+                    @ApiResponse(responseCode = "401", description = "Unauthorized")
             }
     )
     @RequestMapping(
@@ -228,14 +251,14 @@ public interface NotificationsApi {
             @NotNull @Parameter(name = "recipientId", description = "", required = true, in = ParameterIn.QUERY) @Valid @RequestParam(value = "recipientId", required = true) Long recipientId,
             @NotNull @Parameter(name = "recipientType", description = "", required = true, in = ParameterIn.QUERY) @Valid @RequestParam(value = "recipientType", required = true) RecipientType recipientType,
             @Parameter(name = "unreadOnly", description = "", in = ParameterIn.QUERY) @Valid @RequestParam(value = "unreadOnly", required = false, defaultValue = "false") Boolean unreadOnly,
-            @Parameter(name = "page", description = "", in = ParameterIn.QUERY) @Valid @RequestParam(value = "page", required = false, defaultValue = "0") Integer page,
-            @Parameter(name = "size", description = "", in = ParameterIn.QUERY) @Valid @RequestParam(value = "size", required = false, defaultValue = "10") Integer size,
-            @Parameter(name = "sort", description = "", in = ParameterIn.QUERY) @Valid @RequestParam(value = "sort", required = false) String sort
+            @Min(0) @Parameter(name = "page", description = "", in = ParameterIn.QUERY) @Valid @RequestParam(value = "page", required = false, defaultValue = "0") Integer page,
+            @Min(1) @Max(100) @Parameter(name = "size", description = "", in = ParameterIn.QUERY) @Valid @RequestParam(value = "size", required = false, defaultValue = "10") Integer size,
+            @Parameter(name = "sort", description = "Sorting criteria. Example createdAt,desc.", in = ParameterIn.QUERY) @Valid @RequestParam(value = "sort", required = false, defaultValue = "createdAt,desc") String sort
     ) {
         getRequest().ifPresent(request -> {
             for (MediaType mediaType: MediaType.parseMediaTypes(request.getHeader("Accept"))) {
                 if (mediaType.isCompatibleWith(MediaType.valueOf("application/json"))) {
-                    String exampleString = "{ \"number\" : 5, \"size\" : 1, \"last\" : true, \"totalPages\" : 6, \"content\" : [ { \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"recipientType\" : \"PARENT\", \"isRead\" : false, \"recipientId\" : 101, \"referenceType\" : \"APPLICATION\", \"id\" : 1, \"notificationType\" : \"APPLICATION\", \"title\" : \"Application Approved\", \"message\" : \"Your daycare application has been approved.\", \"readAt\" : \"2000-01-23T04:56:07.000+00:00\", \"referenceId\" : 5001, \"updatedAt\" : \"2000-01-23T04:56:07.000+00:00\" }, { \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"recipientType\" : \"PARENT\", \"isRead\" : false, \"recipientId\" : 101, \"referenceType\" : \"APPLICATION\", \"id\" : 1, \"notificationType\" : \"APPLICATION\", \"title\" : \"Application Approved\", \"message\" : \"Your daycare application has been approved.\", \"readAt\" : \"2000-01-23T04:56:07.000+00:00\", \"referenceId\" : 5001, \"updatedAt\" : \"2000-01-23T04:56:07.000+00:00\" } ], \"first\" : true, \"totalElements\" : 0 }";
+                    String exampleString = "{ \"number\" : 5, \"size\" : 1, \"last\" : true, \"numberOfElements\" : 5, \"totalPages\" : 6, \"content\" : [ { \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"recipientType\" : \"PARENT\", \"isRead\" : false, \"recipientId\" : 101, \"referenceType\" : \"APPLICATION\", \"id\" : 1, \"notificationType\" : \"APPLICATION\", \"title\" : \"Enrollment Approved\", \"message\" : \"Your daycare enrollment has been approved.\", \"readAt\" : \"2000-01-23T04:56:07.000+00:00\", \"referenceId\" : 5001, \"updatedAt\" : \"2000-01-23T04:56:07.000+00:00\" }, { \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"recipientType\" : \"PARENT\", \"isRead\" : false, \"recipientId\" : 101, \"referenceType\" : \"APPLICATION\", \"id\" : 1, \"notificationType\" : \"APPLICATION\", \"title\" : \"Enrollment Approved\", \"message\" : \"Your daycare enrollment has been approved.\", \"readAt\" : \"2000-01-23T04:56:07.000+00:00\", \"referenceId\" : 5001, \"updatedAt\" : \"2000-01-23T04:56:07.000+00:00\" } ], \"first\" : true, \"totalElements\" : 0, \"empty\" : true }";
                     ApiUtil.setExampleResponse(request, "application/json", exampleString);
                     break;
                 }
@@ -251,16 +274,18 @@ public interface NotificationsApi {
      *
      * @param recipientId  (required)
      * @param recipientType  (required)
-     * @return Unread notification count (status code 200)
+     * @return Unread notification count retrieved successfully (status code 200)
+     *         or Unauthorized (status code 401)
      */
     @Operation(
             operationId = "getUnreadNotificationCount",
             summary = "Get unread notification count",
             tags = { "Notifications" },
             responses = {
-                    @ApiResponse(responseCode = "200", description = "Unread notification count", content = {
+                    @ApiResponse(responseCode = "200", description = "Unread notification count retrieved successfully", content = {
                             @Content(mediaType = "application/json", schema = @Schema(implementation = NotificationCountDto.class))
-                    })
+                    }),
+                    @ApiResponse(responseCode = "401", description = "Unauthorized")
             }
     )
     @RequestMapping(
@@ -292,14 +317,16 @@ public interface NotificationsApi {
      *
      * @param recipientId  (required)
      * @param recipientType  (required)
-     * @return Notifications marked as read successfully (status code 200)
+     * @return All notifications marked as read successfully (status code 200)
+     *         or Unauthorized (status code 401)
      */
     @Operation(
             operationId = "markAllNotificationsAsRead",
             summary = "Mark all notifications as read",
             tags = { "Notifications" },
             responses = {
-                    @ApiResponse(responseCode = "200", description = "Notifications marked as read successfully")
+                    @ApiResponse(responseCode = "200", description = "All notifications marked as read successfully"),
+                    @ApiResponse(responseCode = "401", description = "Unauthorized")
             }
     )
     @RequestMapping(
@@ -321,6 +348,7 @@ public interface NotificationsApi {
      *
      * @param notificationId  (required)
      * @return Notification marked as read (status code 200)
+     *         or Unauthorized (status code 401)
      *         or Notification not found (status code 404)
      */
     @Operation(
@@ -331,6 +359,7 @@ public interface NotificationsApi {
                     @ApiResponse(responseCode = "200", description = "Notification marked as read", content = {
                             @Content(mediaType = "application/json", schema = @Schema(implementation = NotificationDto.class))
                     }),
+                    @ApiResponse(responseCode = "401", description = "Unauthorized"),
                     @ApiResponse(responseCode = "404", description = "Notification not found")
             }
     )
@@ -346,7 +375,7 @@ public interface NotificationsApi {
         getRequest().ifPresent(request -> {
             for (MediaType mediaType: MediaType.parseMediaTypes(request.getHeader("Accept"))) {
                 if (mediaType.isCompatibleWith(MediaType.valueOf("application/json"))) {
-                    String exampleString = "{ \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"recipientType\" : \"PARENT\", \"isRead\" : false, \"recipientId\" : 101, \"referenceType\" : \"APPLICATION\", \"id\" : 1, \"notificationType\" : \"APPLICATION\", \"title\" : \"Application Approved\", \"message\" : \"Your daycare application has been approved.\", \"readAt\" : \"2000-01-23T04:56:07.000+00:00\", \"referenceId\" : 5001, \"updatedAt\" : \"2000-01-23T04:56:07.000+00:00\" }";
+                    String exampleString = "{ \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"recipientType\" : \"PARENT\", \"isRead\" : false, \"recipientId\" : 101, \"referenceType\" : \"APPLICATION\", \"id\" : 1, \"notificationType\" : \"APPLICATION\", \"title\" : \"Enrollment Approved\", \"message\" : \"Your daycare enrollment has been approved.\", \"readAt\" : \"2000-01-23T04:56:07.000+00:00\", \"referenceId\" : 5001, \"updatedAt\" : \"2000-01-23T04:56:07.000+00:00\" }";
                     ApiUtil.setExampleResponse(request, "application/json", exampleString);
                     break;
                 }

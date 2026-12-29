@@ -12,6 +12,7 @@ import com.skyhigh.daycareapi.service.ApplicationService;
 import com.skyhigh.daycareapi.service.DaycareService;
 import com.skyhigh.daycareapi.service.KeycloakUserService;
 import com.skyhigh.daycareapi.util.convertor.*;
+import org.openapitools.jackson.nullable.JsonNullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.lang.Nullable;
@@ -194,8 +195,8 @@ public class DaycareServiceImpl implements DaycareService {
         String message = "A new daycare application has been submitted.";
         NotificationType notificationType = NotificationType.APPLICATION;
         String referenceType = "DayCareApplication";
-        Long referenceId = res.getId();
-        notificationService.createNotification(recipientId, recipientType, title, message, notificationType, referenceType, referenceId);
+        JsonNullable<Long> referenceId = JsonNullable.of(res.getId());
+        notificationService.createNotification(recipientId, recipientType, title, message, notificationType, JsonNullable.of(referenceType), referenceId);
 
         return dayCareApplicationConvertor.convert(res);
     }

@@ -7,10 +7,14 @@ import com.skyhigh.domainmodule.model.Notification;
 import com.skyhigh.domainmodule.model.constants.NotificationType;
 import com.skyhigh.domainmodule.model.constants.RecipientType;
 import com.skyhigh.domainmodule.model.dto.NotificationDto;
+import org.aspectj.bridge.MessageHandler;
+import org.openapitools.jackson.nullable.JsonNullable;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
-import org.springframework.data.domain.Limit;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -24,8 +28,13 @@ public class NotificationServiceImpl implements NotificationService {
     @Autowired
     private NotificationConvertor notificationConvertor;
 
+    @Autowired
+    private ApplicationEventPublisher events;
+
+
     @Override
-    public void createNotification(Long recipientId, RecipientType recipientType, String title, String message, NotificationType notificationType, String referenceType, Long referenceId) {
+    @Transactional
+    public void createNotification(Long recipientId, RecipientType recipientType, String title, String message, NotificationType notificationType, JsonNullable<String> referenceType, JsonNullable<Long> referenceId) {
         Notification notification = new Notification();
         notification.setRecipientId(recipientId);
         notification.setRecipientType(recipientType);
@@ -40,6 +49,11 @@ public class NotificationServiceImpl implements NotificationService {
 
         Notification res = notificationRepository.save(notification);
 
+        NotificationDto notificationDto = notificationConvertor.convert(res);
+
+        events.publishEvent(notificationDto);
+//        messagingTemplate.convertAndSend("/topic/notifications", notificationDto);
+//        messageHandler.notify(notificationDto);
     }
 
 //    @Override
