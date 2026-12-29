@@ -36,7 +36,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/daycare").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/parent").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/user/login").permitAll()
-
+                        .requestMatchers("/api/ws", "/error").permitAll()
                         .requestMatchers(
                                 "/api/notifications/**"
                         ).authenticated()
