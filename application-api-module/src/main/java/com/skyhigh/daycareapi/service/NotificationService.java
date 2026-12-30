@@ -13,4 +13,6 @@ public interface NotificationService {
 //    List<Notification> getNotifications(Long recipientId, int size);
 
     List<NotificationDto> getNotifications(Long recipientId, RecipientType recipientType, Integer size);
+
+    NotificationDto markNotificationAsRead(Long notificationId);
 }

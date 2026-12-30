@@ -50,7 +50,12 @@ public class NotificationsApiController implements NotificationsApi {
     @Override
     public ResponseEntity<List<NotificationDto>> getNotifications(Long recipientId, RecipientType recipientType, Integer size) {
         List<NotificationDto> notificationDtos = notificationService.getNotifications(recipientId, recipientType, size);;
-
         return ResponseEntity.ok(notificationDtos);
+    }
+
+    @Override
+    public ResponseEntity<NotificationDto> markNotificationAsRead(Long notificationId) {
+        NotificationDto notificationDto = notificationService.markNotificationAsRead(notificationId);
+        return ResponseEntity.ok(notificationDto);
     }
 }

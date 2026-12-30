@@ -72,4 +72,15 @@ public class NotificationServiceImpl implements NotificationService {
         List<NotificationDto> notificationDtos = notifications.stream().map(notification -> notificationConvertor.convert(notification)).toList();
         return notificationDtos;
     }
+
+    @Override
+    public NotificationDto markNotificationAsRead(Long notificationId) {
+        Notification notification = notificationRepository.findById(notificationId).orElseThrow(
+                ()-> new RuntimeException("Notification not found with id: " + notificationId)
+        );
+        notification.setIsRead(true);
+        notification.setUpdatedAt(OffsetDateTime.now());
+        Notification res = notificationRepository.save(notification);
+        return notificationConvertor.convert(res);
+    }
 }
